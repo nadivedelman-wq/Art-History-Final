@@ -1,0 +1,84 @@
+import { exportProgress, getState, importProgress, masteryOf, recordAttempt, reloadFromStorage, resetProgress, STORAGE_KEY, updateSettings } from '../lib/store';
+import type { RecordInput } from '../lib/store';
+
+const HOUR = 3600_000;
+const base = (over: Partial<RecordInput> = {}): RecordInput => ({
+  itemId: 'mcq-def-ashlar', kind: 'mcq', format: 'mcq', termIds: ['ashlar'], units: ['aegean-greek'],
+  correct: true, answer: 'Ashlar', sessionId: 's1', ...over,
+});
+
+beforeEach(() => { localStorage.clear(); reloadFromStorage(); });
+
+describe('persistence', () => {
+  it('saves attempts to localStorage and restores them after reload', () => {
+    recordAttempt(base());
+    expect(localStorage.getItem(STORAGE_KEY)).toContain('mcq-def-ashlar');
+    reloadFromStorage();
+    expect(getState().attempts).toHaveLength(1);
+    expect(getState().terms.ashlar.correct).toBe(1);
+  });
+
+  it('records mistakes and confusion pairs on wrong answers; a correct retry resolves them', () => {
+    recordAttempt(base({ correct: false, chosenTermId: 'course', mistake: { prompt: 'p', yourAnswer: 'Course', correctAnswer: 'Ashlar', explanation: 'e' } }));
+    expect(getState().mistakes).toHaveLength(1);
+    expect(getState().confusions['ashlar|course']).toBe(1);
+    recordAttempt(base());
+    expect(getState().mistakes[0].resolved).toBe(true);
+  });
+
+  it('reset clears progress but keeps settings', () => {
+    updateSettings({ sessionSize: 25 });
+    recordAttempt(base());
+    resetProgress(true);
+    expect(getState().attempts).toHaveLength(0);
+    expect(getState().settings.sessionSize).toBe(25);
+    reloadFromStorage();
+    expect(getState().attempts).toHaveLength(0);
+  });
+
+  it('export/import round-trips progress', () => {
+    recordAttempt(base());
+    const json = exportProgress();
+    resetProgress();
+    importProgress(json);
+    expect(getState().attempts).toHaveLength(1);
+    expect(getState().terms.ashlar).toBeDefined();
+  });
+
+  it('rejects invalid imports without touching existing progress', () => {
+    recordAttempt(base());
+    expect(() => importProgress('not json')).toThrow();
+    expect(() => importProgress(JSON.stringify({ version: 99 }))).toThrow();
+    expect(getState().attempts).toHaveLength(1);
+  });
+});
+
+describe('mastery rule', () => {
+  it('unattempted is unknown, never mastered', () => {
+    expect(masteryOf(undefined)).toBe('unknown');
+    expect(getState().terms.ashlar).toBeUndefined();
+  });
+
+  it('three correct answers in ONE session is not mastery', () => {
+    const t0 = Date.now();
+    for (let i = 0; i < 3; i++) recordAttempt(base({ sessionId: 'same' }), t0 + i * 25 * HOUR);
+    expect(masteryOf(getState().terms.ashlar, t0 + 80 * HOUR)).toBe('learning');
+  });
+
+  it('three sessions plus delayed recall and no recent error is mastery', () => {
+    const t0 = Date.now() - 100 * HOUR;
+    recordAttempt(base({ sessionId: 'a' }), t0);
+    recordAttempt(base({ sessionId: 'b' }), t0 + 2 * HOUR);
+    expect(masteryOf(getState().terms.ashlar, t0 + 3 * HOUR)).toBe('learning'); // no delayed recall yet
+    recordAttempt(base({ sessionId: 'c' }), t0 + 24 * HOUR);
+    expect(masteryOf(getState().terms.ashlar, t0 + 25 * HOUR)).toBe('mastered');
+  });
+
+  it('a recent error removes mastery', () => {
+    const t0 = Date.now() - 100 * HOUR;
+    ['a', 'b', 'c'].forEach((s, i) => recordAttempt(base({ sessionId: s }), t0 + i * 24 * HOUR));
+    recordAttempt(base({ sessionId: 'd', correct: false }), t0 + 72 * HOUR);
+    recordAttempt(base({ sessionId: 'e' }), t0 + 73 * HOUR);
+    expect(masteryOf(getState().terms.ashlar, t0 + 74 * HOUR)).toBe('learning');
+  });
+});
