@@ -295,5 +295,15 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
     "width": 1280,
     "height": 853
+  },
+  "siphnian-treasury": {
+    "src": "/images/siphnian-treasury.jpg",
+    "commonsTitle": "File:Eastern pediment of Treasury of Siphnians, AM of Delphi, 201341.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eastern_pediment_of_Treasury_of_Siphnians,_AM_of_Delphi,_201341.jpg",
+    "author": "Zde",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "width": 1280,
+    "height": 852
   }
 }

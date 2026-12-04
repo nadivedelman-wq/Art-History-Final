@@ -2,13 +2,13 @@ import { buildMcqSession, DEFAULT_FILTERS, reviewQueue, termMatchesFilters } fro
 import { emptyState, scheduleTerm } from '../lib/store';
 import { TERM_BY_ID } from '../content/terms';
 import { seeded } from '../lib/text';
-import type { ProgressState } from '../types';
+import type { ProgressState, TermProgress } from '../types';
 
 const now = Date.now();
 function withTerms(entries: [string, boolean[], ('low' | 'high')?][]): ProgressState {
   const s = emptyState();
   for (const [id, results, conf] of entries) {
-    let tp;
+    let tp: TermProgress | undefined;
     results.forEach((ok, i) => { tp = scheduleTerm(tp, ok, `s${i}`, now - (results.length - i) * 3600_000, conf); });
     s.terms[id] = tp!;
   }

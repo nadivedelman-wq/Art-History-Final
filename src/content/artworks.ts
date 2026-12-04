@@ -229,7 +229,7 @@ export const ARTWORKS: Artwork[] = [
     ['aegean-greek'], 'Marble', 'Offering-house built by the polis of Siphnos in the sanctuary of Apollo.',
     ['Caryatids instead of columns', 'Continuous Ionic frieze (e.g., Gigantomachy)', 'Pediment sculpture'], ['treasury', 'sanctuary', 'caryatid', 'frieze', 'pediment', 'ionic', 'high-relief', 'polis'],
     'Lavish sculpture displayed Siphnos’s wealth and piety in a pan-Hellenic sanctuary—art as civic competition.',
-    'Reconstructed small temple facade with two female statues serving as columns.', P),
+    'Marble triangular pediment group from the treasury: standing figures in a struggle at the center, flanked by figures and horses, above a carved frieze band.', P),
   a('anavysos-kouros', 'Anavysos Kouros (Kroisos)', 'Archaic Greek', 'c. 530 BCE',
     ['aegean-greek'], 'Marble, traces of paint', 'Grave marker for a fallen warrior.',
     ['Rigid frontal stance, left foot forward', 'Archaic smile', 'More rounded musculature than earlier kouroi'], ['archaic-smile', 'funerary-art', 'idealization'],
