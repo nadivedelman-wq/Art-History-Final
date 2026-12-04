@@ -305,5 +305,649 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "width": 1280,
     "height": 852
+  },
+  "assyrian-orthostats": {
+    "src": "/images/assyrian-orthostats.jpg",
+    "commonsTitle": "File:Winged genie, view 1, Ashurnasirpal II's Northwest Palace at Nimrud, gypsum - Oriental Institute Museum, University of Chicago - DSC07038.JPG",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Winged_genie,_view_1,_Ashurnasirpal_II%27s_Northwest_Palace_at_Nimrud,_gypsum_-_Oriental_Institute_Museum,_University_of_Chicago_-_DSC07038.JPG",
+    "author": "Daderot",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "width": 960,
+    "height": 1440
+  },
+  "standing-hippopotamus": {
+    "src": "/images/standing-hippopotamus.jpg",
+    "commonsTitle": "File:Standing Hippopotamus MET DP248993.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Standing_Hippopotamus_MET_DP248993.jpg",
+    "author": "anonymous",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "width": 1280,
+    "height": 969
+  },
+  "anavysos-kouros": {
+    "src": "/images/anavysos-kouros.jpg",
+    "commonsTitle": "File:Kouros NAMA 3851 Athens Greece.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kouros_NAMA_3851_Athens_Greece.jpg",
+    "author": "Jebulon",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "width": 960,
+    "height": 1624
+  },
+  "kritios-boy": {
+    "src": "/images/kritios-boy.jpg",
+    "commonsTitle": "File:ACMA 698 Kritios boy 1.JPG",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:ACMA_698_Kritios_boy_1.JPG",
+    "author": "Marsyas",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "width": 1280,
+    "height": 2984
+  },
+  "doryphoros": {
+    "src": "/images/doryphoros.jpg",
+    "commonsTitle": "File:Doryphoros from Pompeii (Naples).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Doryphoros_from_Pompeii_(Naples).jpg",
+    "author": "Yair-haklai",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "width": 1280,
+    "height": 2778
+  },
+  "laocoon": {
+    "src": "/images/laocoon.jpg",
+    "commonsTitle": "File:Laocoön and his sons group.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Laoco%C3%B6n_and_his_sons_group.jpg",
+    "author": "Wilfredo Rodríguez (Wilfredor)",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "width": 1280,
+    "height": 1391
+  },
+  "hut-urn": {
+    "src": "/images/hut-urn.jpg",
+    "commonsTitle": "File:Villanovan - Urn in the Shape of a Hut and a Door - Walters 482312.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Villanovan_-_Urn_in_the_Shape_of_a_Hut_and_a_Door_-_Walters_482312.jpg",
+    "author": "Villanovan",
+    "license": "Public domain",
+    "width": 1280,
+    "height": 1308
+  },
+  "banditaccia": {
+    "src": "/images/banditaccia.jpg",
+    "commonsTitle": "File:Cerveteri, necropoli della banditaccia, via delle serpi 14.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cerveteri,_necropoli_della_banditaccia,_via_delle_serpi_14.jpg",
+    "author": "Sailko",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "width": 960,
+    "height": 640
+  },
+  "regolini-galassi-fibula": {
+    "src": "/images/regolini-galassi-fibula.jpg",
+    "commonsTitle": "File:Ornamental disc-type fibula, Cerveteri, Regolini-Galassi tomb, 675-650 BC, gold, inv. 20552 - Museo Gregoriano Etrusco - Vatican Museums - DSC01184.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ornamental_disc-type_fibula,_Cerveteri,_Regolini-Galassi_tomb,_675-650_BC,_gold,_inv._20552_-_Museo_Gregoriano_Etrusco_-_Vatican_Museums_-_DSC01184.jpg",
+    "author": "Daderot",
+    "license": "Public domain",
+    "width": 1280,
+    "height": 1716
+  },
+  "sarcophagus-spouses": {
+    "src": "/images/sarcophagus-spouses.jpg",
+    "commonsTitle": "File:Sarcophagus of the Spouses from Villa Giulia in Rome.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sarcophagus_of_the_Spouses_from_Villa_Giulia_in_Rome.jpg",
+    "author": "Sailko",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "width": 1280,
+    "height": 960
+  },
+  "augustus-prima-porta": {
+    "src": "/images/augustus-prima-porta.jpg",
+    "commonsTitle": "File:Statue-Augustus.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Statue-Augustus.jpg",
+    "author": "Till Niermann",
+    "license": "Public domain",
+    "width": 1280,
+    "height": 1920
+  },
+  "ara-pacis": {
+    "src": "/images/ara-pacis.jpg",
+    "commonsTitle": "File:Ara Pacis (SW).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ara_Pacis_(SW).jpg",
+    "author": "Rabax63",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "width": 1280,
+    "height": 815
+  },
+  "gemma-augustea": {
+    "src": "/images/gemma-augustea.jpg",
+    "commonsTitle": "File:Gemma Augustea KHM 2010.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gemma_Augustea_KHM_2010.jpg",
+    "author": "Unknown (see source page)",
+    "license": "Public domain",
+    "width": 1280,
+    "height": 1217
+  },
+  "alexander-mosaic": {
+    "src": "/images/alexander-mosaic.jpg",
+    "commonsTitle": "File:Alexander (Battle of Issus) Mosaic.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alexander_(Battle_of_Issus)_Mosaic.jpg",
+    "author": "Unknown (see source page)",
+    "license": "Public domain",
+    "width": 960,
+    "height": 597
+  },
+  "pantheon": {
+    "src": "/images/pantheon.jpg",
+    "commonsTitle": "File:Pantheon (Rome), Dome interior.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pantheon_(Rome),_Dome_interior.jpg",
+    "author": "Wilfredo Rodríguez (Wilfredor)",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "width": 1280,
+    "height": 1095
+  },
+  "colosseum": {
+    "src": "/images/colosseum.jpg",
+    "commonsTitle": "File:Exterior of the Colosseum 20150812.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Exterior_of_the_Colosseum_20150812.jpg",
+    "author": "Suicasmo",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "width": 960,
+    "height": 640
+  },
+  "pont-du-gard": {
+    "src": "/images/pont-du-gard.jpg",
+    "commonsTitle": "File:Pont du Gard (30).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pont_du_Gard_(30).jpg",
+    "author": "Krzysztof Golik",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "width": 1280,
+    "height": 778
+  },
+  "lady-dai-banner": {
+    "src": "/images/lady-dai-banner.jpg",
+    "commonsTitle": "File:Mawangdui silk banner from tomb no1.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mawangdui_silk_banner_from_tomb_no1.jpg",
+    "author": "anonymous",
+    "license": "Public domain",
+    "width": 1280,
+    "height": 3189
+  },
+  "genji-scroll": {
+    "src": "/images/genji-scroll.jpg",
+    "commonsTitle": "File:Genji emaki Yadorigi.JPG",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Genji_emaki_Yadorigi.JPG",
+    "author": "Imperial court in Kyoto. The handscroll had been said to be painted by Fujiwara, Takayoshi, though it is now presumed to be painted by several groups of painters in Heian period.",
+    "license": "Public domain",
+    "width": 1280,
+    "height": 566
+  },
+  "santa-pudenziana": {
+    "src": "/images/santa-pudenziana.jpg",
+    "commonsTitle": "File:Apsis mosaic, Santa Pudenziana, Rome.JPG",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Apsis_mosaic,_Santa_Pudenziana,_Rome.JPG",
+    "author": "Sixtus",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "width": 1280,
+    "height": 960
+  },
+  "cordoba-mosque": {
+    "src": "/images/cordoba-mosque.jpg",
+    "commonsTitle": "File:Córdoba - Mezquita-Catedral - Interior - 10.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:C%C3%B3rdoba_-_Mezquita-Catedral_-_Interior_-_10.jpg",
+    "author": "Benjamin Smith",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "width": 500,
+    "height": 334
+  },
+  "sanchi-stupa": {
+    "src": "/images/sanchi-stupa.jpg",
+    "commonsTitle": "File:Stupa 1, Sanchi 02.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stupa_1,_Sanchi_02.jpg",
+    "author": "Bernard Gagnon",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "width": 960,
+    "height": 640
+  },
+  "borobudur": {
+    "src": "/images/borobudur.jpg",
+    "commonsTitle": "File:Borobudur reliefs.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Borobudur_reliefs.jpg",
+    "author": "Unknown (see source page)",
+    "license": "Public domain",
+    "width": 500,
+    "height": 368
+  },
+  "horyuji": {
+    "src": "/images/horyuji.jpg",
+    "commonsTitle": "File:Horyu-ji Kondo and Five-story Pagoda 2022.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Horyu-ji_Kondo_and_Five-story_Pagoda_2022.jpg",
+    "author": "ONO Masanobu",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "width": 1280,
+    "height": 854
+  },
+  "gandharan-buddha": {
+    "src": "/images/gandharan-buddha.jpg",
+    "commonsTitle": "File:Gandhara Buddha (tnm).jpeg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gandhara_Buddha_(tnm).jpeg",
+    "author": "World Imaging",
+    "license": "Public domain",
+    "width": 1280,
+    "height": 2122
+  },
+  "hagia-sophia": {
+    "src": "/images/hagia-sophia.jpg",
+    "commonsTitle": "File:Interior of Hagia Sophia (7) - Istanbul (2022).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Interior_of_Hagia_Sophia_(7)_-_Istanbul_(2022).jpg",
+    "author": "ImanFakhri",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "width": 1280,
+    "height": 960
+  },
+  "san-vitale": {
+    "src": "/images/san-vitale.jpg",
+    "commonsTitle": "File:Mosaic of Justinian I - San Vitale - Ravenna 2016.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mosaic_of_Justinian_I_-_San_Vitale_-_Ravenna_2016.jpg",
+    "author": "José Luiz",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "width": 960,
+    "height": 778
+  },
+  "lindisfarne-gospels": {
+    "src": "/images/lindisfarne-gospels.jpg",
+    "commonsTitle": "File:Meister des Book of Lindisfarne 002.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Meister_des_Book_of_Lindisfarne_002.jpg",
+    "author": "Meister des Book of Lindisfarne",
+    "license": "Public domain",
+    "width": 1280,
+    "height": 1523
+  },
+  "vienna-genesis": {
+    "src": "/images/vienna-genesis.jpg",
+    "commonsTitle": "File:ViennaGenesisPict13RebeccaEliezer.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:ViennaGenesisPict13RebeccaEliezer.jpg",
+    "author": "Unknown (see source page)",
+    "license": "Public domain",
+    "width": 1280,
+    "height": 1535
+  },
+  "sutton-hoo-clasps": {
+    "src": "/images/sutton-hoo-clasps.jpg",
+    "commonsTitle": "File:Anglo-Saxon Shoulder Clasp from Sutton Hoo Burial, 625-630 AD.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anglo-Saxon_Shoulder_Clasp_from_Sutton_Hoo_Burial,_625-630_AD.jpg",
+    "author": "Gary Todd from Xinzheng, China",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "width": 500,
+    "height": 780
+  },
+  "paracas-textile": {
+    "src": "/images/paracas-textile.jpg",
+    "commonsTitle": "File:Paracas mantle, BM.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paracas_mantle,_BM.jpg",
+    "author": "Brooklyn Museum",
+    "license": "Public domain",
+    "width": 960,
+    "height": 507
+  },
+  "tula-atlantids": {
+    "src": "/images/tula-atlantids.jpg",
+    "commonsTitle": "File:Atlantes de Tula Hidalgo.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Atlantes_de_Tula_Hidalgo.jpg",
+    "author": "Rafael Aparicio",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "width": 1280,
+    "height": 960
+  },
+  "u-kamakura": {
+    "src": "/images/u-kamakura.jpg",
+    "commonsTitle": "File:The Great Buddha of Kamakura (Daibutsu).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Great_Buddha_of_Kamakura_(Daibutsu).jpg",
+    "author": "Ray in Manila",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "width": 1280,
+    "height": 853
+  },
+  "u-mathura": {
+    "src": "/images/u-mathura.jpg",
+    "commonsTitle": "File:Inscribed Seated Buddha Image in Abhaya Mudra - Kushan Period - Katra Keshav Dev - ACCN A-1 - Government Museum - Mathura 2013-02-24 5972.JPG",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Inscribed_Seated_Buddha_Image_in_Abhaya_Mudra_-_Kushan_Period_-_Katra_Keshav_Dev_-_ACCN_A-1_-_Government_Museum_-_Mathura_2013-02-24_5972.JPG",
+    "author": "Biswarup Ganguly",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "width": 1280,
+    "height": 1927
+  },
+  "u-maitreya": {
+    "src": "/images/u-maitreya.jpg",
+    "commonsTitle": "File:Sitting Maitreya-AO 2910-IMG 8485-gradient.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sitting_Maitreya-AO_2910-IMG_8485-gradient.jpg",
+    "author": "Rama",
+    "license": "CC BY-SA 3.0 fr",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/fr/deed.en",
+    "width": 1280,
+    "height": 1280
+  },
+  "u-horus-edfu": {
+    "src": "/images/u-horus-edfu.jpg",
+    "commonsTitle": "File:Edfu-Relief.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edfu-Relief.jpg",
+    "author": "Steven C. Price",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "width": 1280,
+    "height": 853
+  },
+  "u-anubis": {
+    "src": "/images/u-anubis.jpg",
+    "commonsTitle": "File:Anubis attending the mummy of Sennedjem.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anubis_attending_the_mummy_of_Sennedjem.jpg",
+    "author": "self",
+    "license": "Public domain",
+    "width": 1280,
+    "height": 953
+  },
+  "u-osiris": {
+    "src": "/images/u-osiris.jpg",
+    "commonsTitle": "File:Osiris-tomb-of-Nefertari.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Osiris-tomb-of-Nefertari.jpg",
+    "author": "mursal",
+    "license": "Public domain",
+    "width": 960,
+    "height": 1391
+  },
+  "u-hathor": {
+    "src": "/images/u-hathor.jpg",
+    "commonsTitle": "File:Relief plaque of Hathor emblem, curved as if from a temple frieze MET DP243421.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Relief_plaque_of_Hathor_emblem,_curved_as_if_from_a_temple_frieze_MET_DP243421.jpg",
+    "author": "Unknown (see source page)",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "width": 500,
+    "height": 667
+  },
+  "u-athena-vase": {
+    "src": "/images/u-athena-vase.jpg",
+    "commonsTitle": "File:Panathenaic amphora BM B130.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panathenaic_amphora_BM_B130.jpg",
+    "author": "Burgon Group",
+    "license": "Public domain",
+    "width": 1280,
+    "height": 1940
+  },
+  "u-poseidon-vase": {
+    "src": "/images/u-poseidon-vase.jpg",
+    "commonsTitle": "File:Poseidon Louvre G377.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Poseidon_Louvre_G377.jpg",
+    "author": "Marie-Lan Nguyen",
+    "license": "Public domain",
+    "width": 500,
+    "height": 750
+  },
+  "u-marcus-aurelius": {
+    "src": "/images/u-marcus-aurelius.jpg",
+    "commonsTitle": "File:Marcus Aurelius Capitoline Hill September 2015-1.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Marcus_Aurelius_Capitoline_Hill_September_2015-1.jpg",
+    "author": "Alvesgaspar",
+    "license": "Public domain",
+    "width": 1280,
+    "height": 1798
+  },
+  "u-constantine": {
+    "src": "/images/u-constantine.jpg",
+    "commonsTitle": "File:Head of Colossus of Constantine, Aug 24 2021.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Head_of_Colossus_of_Constantine,_Aug_24_2021.jpg",
+    "author": "D. Benjamin Miller",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "width": 1280,
+    "height": 1920
+  },
+  "u-vespasian": {
+    "src": "/images/u-vespasian.jpg",
+    "commonsTitle": "File:Vespasian, from Naples, c. AD 70, Ny Carlsberg Glyptotek, Copenhagen (13646730625).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vespasian,_from_Naples,_c._AD_70,_Ny_Carlsberg_Glyptotek,_Copenhagen_(13646730625).jpg",
+    "author": "Carole Raddato from FRANKFURT, Germany",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "width": 1280,
+    "height": 1878
+  },
+  "u-tetrarchs": {
+    "src": "/images/u-tetrarchs.jpg",
+    "commonsTitle": "File:Portrait of the Four Tetrarchs (Monumento ai Tetrarchi), San Marco, Venice (36992141183).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portrait_of_the_Four_Tetrarchs_(Monumento_ai_Tetrarchi),_San_Marco,_Venice_(36992141183).jpg",
+    "author": "Dimitris Kamaras from Athens, Greece",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "width": 1280,
+    "height": 1707
+  },
+  "u-junius-bassus": {
+    "src": "/images/u-junius-bassus.jpg",
+    "commonsTitle": "File:Sarcophagus of Junius Bassus.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sarcophagus_of_Junius_Bassus.jpg",
+    "author": "User:MatthiasKabel",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "width": 1280,
+    "height": 853
+  },
+  "u-jonah-sarc": {
+    "src": "/images/u-jonah-sarc.jpg",
+    "commonsTitle": "File:Tub Sarcophagus with the Stories of Jonah 01.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tub_Sarcophagus_with_the_Stories_of_Jonah_01.jpg",
+    "author": "MumblerJamie",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "width": 1280,
+    "height": 720
+  },
+  "u-good-shepherd": {
+    "src": "/images/u-good-shepherd.jpg",
+    "commonsTitle": "File:Il Buon Pastore, III-IV sec, Museo Pio Cristiano -FG2.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Il_Buon_Pastore,_III-IV_sec,_Museo_Pio_Cristiano_-FG2.jpg",
+    "author": "Fabrizio Garrisi",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "width": 960,
+    "height": 1797
+  },
+  "u-sinai-pantocrator": {
+    "src": "/images/u-sinai-pantocrator.jpg",
+    "commonsTitle": "File:Christ Icon Sinai 6th century.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Christ_Icon_Sinai_6th_century.jpg",
+    "author": "anonymous",
+    "license": "Public domain",
+    "width": 1280,
+    "height": 2442
+  },
+  "u-sinai-virgin": {
+    "src": "/images/u-sinai-virgin.jpg",
+    "commonsTitle": "File:Mary & Child Icon Sinai 6th century.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mary_%26_Child_Icon_Sinai_6th_century.jpg",
+    "author": "Unknown (see source page)",
+    "license": "Public domain",
+    "width": 1280,
+    "height": 1881
+  },
+  "u-vladimir": {
+    "src": "/images/u-vladimir.jpg",
+    "commonsTitle": "File:Virgin of Vladimir.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Virgin_of_Vladimir.jpg",
+    "author": "Michel Bakni",
+    "license": "Public domain",
+    "width": 1280,
+    "height": 1864
+  },
+  "u-dome-rock": {
+    "src": "/images/u-dome-rock.jpg",
+    "commonsTitle": "File:Interior Dome of the Rock 2.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Interior_Dome_of_the_Rock_2.jpg",
+    "author": "Lazhar Neftien from Toulouse, France",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "width": 960,
+    "height": 638
+  },
+  "u-damascus": {
+    "src": "/images/u-damascus.jpg",
+    "commonsTitle": "File:8th century mosaics, Umayyad Mosque, Damascus. (4708089376).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:8th_century_mosaics,_Umayyad_Mosque,_Damascus._(4708089376).jpg",
+    "author": "Jan Smith from Brisbane, Australia",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "width": 500,
+    "height": 333
+  },
+  "u-ibn-tulun": {
+    "src": "/images/u-ibn-tulun.jpg",
+    "commonsTitle": "File:Ibn Tulun Mosque mihrab marble DSCF0829.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ibn_Tulun_Mosque_mihrab_marble_DSCF0829.jpg",
+    "author": "R Prazeres",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "width": 1280,
+    "height": 960
+  },
+  "u-rossano": {
+    "src": "/images/u-rossano.jpg",
+    "commonsTitle": "File:RossanoGospelsFolio8rChristBeforePilate.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:RossanoGospelsFolio8rChristBeforePilate.jpg",
+    "author": "Unknown (see source page)",
+    "license": "Public domain",
+    "width": 1280,
+    "height": 1535
+  },
+  "u-wari-tunic": {
+    "src": "/images/u-wari-tunic.jpg",
+    "commonsTitle": "File:Tapestry tunic, interlocked, of camelid fiber, Wari style - Peruvian fabric in the American Museum of Natural History - DSC06115.JPG",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tapestry_tunic,_interlocked,_of_camelid_fiber,_Wari_style_-_Peruvian_fabric_in_the_American_Museum_of_Natural_History_-_DSC06115.JPG",
+    "author": "Daderot",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "width": 1280,
+    "height": 1707
+  },
+  "u-inka-tunic": {
+    "src": "/images/u-inka-tunic.png",
+    "commonsTitle": "File:Tupa-inca-tunic.png",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tupa-inca-tunic.png",
+    "author": "Unknown (see source page)",
+    "license": "Public domain",
+    "width": 1280,
+    "height": 1510
+  },
+  "u-chancay": {
+    "src": "/images/u-chancay.jpg",
+    "commonsTitle": "File:Chancay Headcloth.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chancay_Headcloth.jpg",
+    "author": "Chancay weaver",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "width": 500,
+    "height": 507
+  },
+  "akhenaten-family-stele": {
+    "src": "/images/akhenaten-family-stele.jpg",
+    "commonsTitle": "File:Relief of Akhenaten, Nefertiti and three daughers beneath the Aten (Ägyptisches Museum Berlin) (cropped).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Relief_of_Akhenaten,_Nefertiti_and_three_daughers_beneath_the_Aten_(%C3%84gyptisches_Museum_Berlin)_(cropped).jpg",
+    "author": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "width": 960,
+    "height": 710
+  },
+  "u-alhambra": {
+    "src": "/images/u-alhambra.jpg",
+    "commonsTitle": "File:Sala de los Abencerrajes, la Alhambra. Bóveda.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sala_de_los_Abencerrajes,_la_Alhambra._B%C3%B3veda.jpg",
+    "author": "José Luis Filpo Cabana",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "width": 1280,
+    "height": 853
+  },
+  "u-tellus": {
+    "src": "/images/u-tellus.jpg",
+    "commonsTitle": "File:Panel of Tellus, Ara Pacis, Rome.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panel_of_Tellus,_Ara_Pacis,_Rome.jpg",
+    "author": "Andy Hay",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "width": 500,
+    "height": 333
+  },
+  "u-galla-placidia": {
+    "src": "/images/u-galla-placidia.jpg",
+    "commonsTitle": "File:\"The good Shepherd\" mosaic - Mausoleum of Galla Placidia.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%22The_good_Shepherd%22_mosaic_-_Mausoleum_of_Galla_Placidia.jpg",
+    "author": "Petar Milošević",
+    "license": "Public domain",
+    "width": 1280,
+    "height": 810
+  },
+  "dura-europos-synagogue": {
+    "src": "/images/dura-europos-synagogue.png",
+    "commonsTitle": "File:The entire west wall of the Dura-Europos synagogue.png",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_entire_west_wall_of_the_Dura-Europos_synagogue.png",
+    "author": "Yale University Art Gallery",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "width": 1280,
+    "height": 717
+  },
+  "u-zeus-vase": {
+    "src": "/images/u-zeus-vase.jpg",
+    "commonsTitle": "File:Early classical Attic red figure pelike - ARV extra - Zeus - Nike - Athens NAM 1336.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Early_classical_Attic_red_figure_pelike_-_ARV_extra_-_Zeus_-_Nike_-_Athens_NAM_1336.jpg",
+    "author": "ArchaiOptix",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "width": 1280,
+    "height": 1726
+  },
+  "u-kells": {
+    "src": "/images/u-kells.jpg",
+    "commonsTitle": "File:KellsFol034rChiRhoMonogram.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:KellsFol034rChiRhoMonogram.jpg",
+    "author": "Unknown (see source page)",
+    "license": "Public domain",
+    "width": 1280,
+    "height": 1776
+  },
+  "knossos-palace": {
+    "src": "/images/knossos-palace.jpg",
+    "commonsTitle": "File:Column capital, Throne room Knossos Palace.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Column_capital,_Throne_room_Knossos_Palace.jpg",
+    "author": "Jebulon",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "width": 960,
+    "height": 639
+  },
+  "u-coronation-matthew": {
+    "src": "/images/u-coronation-matthew.jpg",
+    "commonsTitle": "File:Evangeli dell'incoronazione (evangelista Matteo), Vienna, Kunsthistorisches Museum.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Evangeli_dell%27incoronazione_(evangelista_Matteo),_Vienna,_Kunsthistorisches_Museum.jpg",
+    "author": "anonymous",
+    "license": "Public domain",
+    "width": 1280,
+    "height": 1524
   }
 }

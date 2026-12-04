@@ -4,6 +4,7 @@
 //
 // Usage: node scripts/fetch-images.mjs            (skip files already downloaded)
 //        node scripts/fetch-images.mjs --force    (re-download everything)
+//        node scripts/fetch-images.mjs <id> <id>  (re-download specific ids)
 // Behind an HTTPS proxy on Node 22: NODE_USE_ENV_PROXY=1 node scripts/fetch-images.mjs
 import fs from 'node:fs';
 import path from 'node:path';
@@ -21,14 +22,14 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const ALLOWED = /^(public domain|pd|cc0|cc by(-sa)? ?[0-9.]+|cc by(-sa)?|no restrictions|attribution|godl-india)/i;
 const strip = (html = '') => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
-async function get(url, wantImage = false) {
-  for (let i = 0; i < 6; i++) {
+async function get(url, wantImage = false, tries = 6) {
+  for (let i = 0; i < tries; i++) {
     try {
       const res = await fetch(url, { headers: { 'User-Agent': UA } });
       const type = res.headers.get('content-type') ?? '';
       // Wikimedia sometimes answers rate limits with an HTML error page.
       if (res.status === 429 || res.status >= 500 || (wantImage && res.ok && !type.startsWith('image/'))) {
-        await sleep(15000 * (i + 1));
+        await sleep((wantImage ? 4000 : 15000) * (i + 1));
         continue;
       }
       return res;
@@ -39,7 +40,10 @@ async function get(url, wantImage = false) {
   return null;
 }
 
-const entries = Object.entries(picks).filter(([id]) => force || !manifest[id] || !fs.existsSync(path.join(root, 'public', manifest[id].src)));
+// Optional ids after the flags re-download just those, e.g. node scripts/fetch-images.mjs lion-gate
+const only = process.argv.slice(2).filter((a) => !a.startsWith('--'));
+const entries = Object.entries(picks).filter(([id]) => (only.length ? only.includes(id)
+  : force || !manifest[id] || !fs.existsSync(path.join(root, 'public', manifest[id].src))));
 const failures = [];
 for (let i = 0; i < entries.length; i += 20) {
   const batch = entries.slice(i, i + 20);
@@ -59,11 +63,25 @@ for (let i = 0; i < entries.length; i += 20) {
     const m = ii.extmetadata ?? {};
     const license = strip(m.LicenseShortName?.value) || 'unknown';
     if (!ALLOWED.test(license)) { failures.push([id, `license not allowed: ${license}`]); continue; }
-    let src = (ii.thumburl || ii.url).replace('https://thumb.wikimedia.org/', 'https://upload.wikimedia.org/');
+    // Try standard thumbnail widths from large to small; large sizes are often rate-limited.
+    const full = ii.thumburl || ii.url;
+    const widths = [1280, 960, 800, 640, 500].filter((w) => !ii.width || w <= ii.width);
+    const candidates = ii.thumburl && widths.length
+      ? widths.map((w) => full.replace(/\/(\d+)px-([^/?]+)(\?.*)?$/, `/${w}px-$2`))
+      : [full];
+    // Last resort for modest-sized originals: the original file itself.
+    if (ii.url && ii.width && ii.width <= 3000 && !candidates.includes(ii.url)) candidates.push(ii.url);
+    let res = null; let src = '';
+    for (const c of candidates) {
+      src = c.replace('https://thumb.wikimedia.org/', 'https://upload.wikimedia.org/');
+      res = await get(src, true, 2);
+      if (res && res.ok) break;
+      res = null;
+    }
     const ext = (src.match(/\.(jpe?g|png|webp|gif)(?:$|\?)/i)?.[1] ?? 'jpg').toLowerCase().replace('jpeg', 'jpg');
     const file = `${id}.${ext}`;
-    const res = await get(src, true);
-    if (!res || !res.ok) { failures.push([id, `download ${res ? res.status : 'rate-limited'}`]); continue; }
+    if (!res) { failures.push([id, 'download rate-limited at all sizes']); continue; }
+    const usedWidth = Number(src.match(/\/(\d+)px-/)?.[1]) || (src === ii.url ? ii.width : ii.thumbwidth) || ii.width;
     const buf = Buffer.from(await res.arrayBuffer());
     fs.writeFileSync(path.join(outDir, file), buf);
     manifest[id] = {
@@ -73,8 +91,8 @@ for (let i = 0; i < entries.length; i += 20) {
       author: strip(m.Artist?.value).slice(0, 200) || 'Unknown (see source page)',
       license,
       licenseUrl: m.LicenseUrl?.value,
-      width: ii.thumbwidth ?? ii.width,
-      height: ii.thumbheight ?? ii.height,
+      width: usedWidth,
+      height: ii.width && ii.height && usedWidth ? Math.round((ii.height * usedWidth) / ii.width) : ii.thumbheight,
     };
     fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));
     process.stdout.write(`✓ ${id} (${license})\n`);

@@ -187,7 +187,7 @@ export const ARTWORKS: Artwork[] = [
     ['aegean-greek'], 'Stone, timber, frescoes', 'Administrative, religious and economic center.',
     ['Downward-tapering red columns', 'Complex multi-story plan around a central court', 'Throne room with griffin frescoes'], ['fresco', 'griffin', 'colonnade'],
     'Guardian griffins flanking the throne frame the occupant as protected and powerful; the maze-like plan may underlie the labyrinth myth.',
-    'Reconstructed palace walls with red tapering columns.', P,
+    'Red column tapering downward, with a dark cushion-shaped capital, under a painted timber ceiling (modern reconstruction).', P,
     'Evans’s reconstructions are partly modern.'),
   a('bull-leaping-fresco', 'Bull-Leaping Fresco (Toreador Fresco), Knossos', 'Minoan (Crete)', 'c. 1450–1375 BCE',
     ['aegean-greek'], 'Fresco', 'Palace decoration; ritual or sport.',
