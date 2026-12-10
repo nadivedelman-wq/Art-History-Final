@@ -233,3 +233,13 @@ details > summary { cursor: pointer; font-weight: 600; padding: 0.3rem 0; }
 
 .confirm-backdrop { position: fixed; inset: 0; background: rgb(0 0 0 / 0.45); display: grid; place-items: center; z-index: 100; padding: 1rem; }
 .confirm-box { max-width: 28rem; width: 100%; }
+
+/* Vocabulary picture examples */
+.term-pic { margin: 0.75rem auto 0; max-width: 100%; text-align: center; }
+.term-pic img { max-width: 100%; max-height: 200px; object-fit: contain; border-radius: 8px; display: block; margin: 0 auto; background: var(--surface-2); }
+.term-pic-diagram { max-width: 420px; margin: 0 auto; }
+.term-pic-diagram svg { width: 100%; height: auto; max-height: 220px; }
+.term-pic figcaption { font-size: 0.85rem; margin-top: 0.3rem; }
+.term-pic .credit { font-size: 0.72rem; }
+.flashcard.has-pic, .flashcard.has-pic .flashcard-inner { min-height: 500px; }
+.flashcard.has-pic .flashcard-face.back { overflow-y: auto; justify-content: safe center; }

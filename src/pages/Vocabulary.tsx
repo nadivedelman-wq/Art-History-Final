@@ -6,6 +6,7 @@ import { MIDTERM_66, REVIEW_SLIDE, TERMS, TERM_BY_ID, termName } from '../conten
 import { unitName } from '../content/units';
 import { Diagram } from '../components/Diagrams';
 import { FilterBar } from '../components/FilterBar';
+import { TermPicture } from '../components/TermPicture';
 import { DEFAULT_FILTERS, termMatchesFilters } from '../lib/scheduler';
 import { heatStatus } from '../lib/stats';
 import { useStore } from '../lib/store';
@@ -34,6 +35,7 @@ export function TermCard({ t }: { t: Term }) {
           {t.exampleNote && <span>{t.exampleArtworkIds.length ? '. ' : ''}{t.exampleNote}</span>}
         </p>
       )}
+      <TermPicture t={t} />
       {t.confusableWith.length > 0 && (
         <p style={{ fontSize: '0.9rem' }}><strong>Compare with:</strong> {t.confusableWith.map((id) => termName(id)).join(', ')}</p>
       )}

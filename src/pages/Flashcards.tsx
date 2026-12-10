@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ARTWORK_BY_ID } from '../content/artworks';
 import { TERM_BY_ID, termName } from '../content/terms';
 import { FilterBar } from '../components/FilterBar';
+import { TermPicture, termPicture } from '../components/TermPicture';
 import { DEFAULT_FILTERS, reviewQueue } from '../lib/scheduler';
 import { getState, recordAttempt, startSession, updateSettings, useStore } from '../lib/store';
 import { matchTermAnswer, redactTerm, shuffle } from '../lib/text';
@@ -141,7 +142,7 @@ export default function Flashcards() {
       </div>
       {mode === 'flip' ? (
         <>
-          <button type="button" className={`flashcard${flipped ? ' flipped' : ''}`} onClick={() => setFlipped((f) => !f)} aria-label={flipped ? 'Card back. Press to flip to front.' : 'Card front. Press to reveal the answer.'}>
+          <button type="button" className={`flashcard${flipped ? ' flipped' : ''}${termPicture(t) ? ' has-pic' : ''}`} onClick={() => setFlipped((f) => !f)} aria-label={flipped ? 'Card back. Press to flip to front.' : 'Card front. Press to reveal the answer.'}>
             <div className="flashcard-inner">
               <div className="flashcard-face" aria-hidden={flipped}>
                 <div className={dir === 'term-def' ? 'big' : ''}>{front(t, dir)}</div>
@@ -151,6 +152,7 @@ export default function Flashcards() {
                 {dir === 'def-term' ? <div className="big">{t.term}</div> : <div>{t.definition}</div>}
                 <p className="muted" style={{ marginTop: '0.75rem' }}>Look for: {t.visualCue}</p>
                 {example && <p className="muted">Example: {example}</p>}
+                {flipped && <TermPicture t={t} />}
               </div>
             </div>
           </button>
@@ -177,6 +179,7 @@ export default function Flashcards() {
             <div className={`feedback ${check.correct ? 'good' : 'bad'}`} role="status">
               <strong>{check.correct ? 'Correct' : 'Incorrect'}</strong>
               {check.msg} <div className="muted">Look for: {t.visualCue}</div>
+              <TermPicture t={t} />
             </div>
           )}
         </div>
