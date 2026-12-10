@@ -3,9 +3,10 @@ import { Link } from 'react-router-dom';
 import { TERMS, TERM_BY_ID } from '../content/terms';
 import { presentMcq, reverseQuestion } from '../lib/mcqGen';
 import { heatStatus } from '../lib/stats';
-import { getState, markCheckPassed, recordAttempt, startSession, useStore } from '../lib/store';
+import { getState, markCheckPassed, overrideAttempt, recordAttempt, startSession, useStore } from '../lib/store';
 import { redactTerm, shuffle } from '../lib/text';
 import type { Mcq } from '../types';
+import { OverrideButton } from '../components/OverrideButton';
 import { feedbackForMatch } from './Flashcards';
 import { McqQuestion } from './MultipleChoice';
 
@@ -24,10 +25,11 @@ function buildQuestions(termIds: string[]): Q[] {
   return [...typed, ...mcq];
 }
 
-function TypedQuestion({ termId, onAnswered }: { termId: string; onAnswered: (correct: boolean, answer: string) => void }) {
+function TypedQuestion({ termId, onAnswered, onOverride }: { termId: string; onAnswered: (correct: boolean, answer: string) => void; onOverride: () => void }) {
   const t = TERM_BY_ID[termId];
   const [typed, setTyped] = useState('');
   const [fb, setFb] = useState<ReturnType<typeof feedbackForMatch> | null>(null);
+  const [overridden, setOverridden] = useState(false);
   return (
     <div>
       <p className="muted" style={{ marginTop: 0 }}>Type the term this describes:</p>
@@ -37,7 +39,9 @@ function TypedQuestion({ termId, onAnswered }: { termId: string; onAnswered: (co
         <input id="mc-typed" type="text" autoComplete="off" autoFocus value={typed} onChange={(e) => setTyped(e.target.value)} readOnly={Boolean(fb)} />
         <button type="submit" className="primary" disabled={Boolean(fb)}>Check</button>
       </form>
-      {fb && <div className={`feedback ${fb.correct ? 'good' : 'bad'}`} role="status"><strong>{fb.correct ? 'Correct' : 'Incorrect'}</strong>{fb.msg}</div>}
+      {fb && <div className={`feedback ${fb.correct ? 'good' : 'bad'}`} role="status"><strong>{fb.correct ? 'Correct' : 'Incorrect'}</strong>{fb.msg}
+        {(!fb.correct || overridden) && <OverrideButton done={overridden} onOverride={() => { setOverridden(true); setFb({ ...fb, correct: true, msg: `The expected answer is ${t.term}.` }); onOverride(); }} />}
+      </div>}
     </div>
   );
 }
@@ -53,6 +57,7 @@ export default function MasteryCheck() {
   const [passed, setPassed] = useState<string[] | null>(null);
   const session = useRef('');
   const outcomeRef = useRef<Outcome>({});
+  const lastAttempt = useRef('');
 
   const selected = picked ?? new Set(inProgress.map((t) => t.id));
   const toggle = (id: string) => { const n = new Set(selected); if (n.has(id)) n.delete(id); else n.add(id); setPicked(n); };
@@ -69,7 +74,7 @@ export default function MasteryCheck() {
     outcomeRef.current = { ...outcomeRef.current, [q.termId]: { ...outcomeRef.current[q.termId], [q.kind]: correct } };
     setOutcome(outcomeRef.current);
     const t = TERM_BY_ID[q.termId];
-    recordAttempt({
+    lastAttempt.current = recordAttempt({
       itemId: q.kind === 'mcq' ? q.mcq.id : `recall-${q.termId}`, kind: q.kind === 'mcq' ? 'mcq' : 'recall', format: q.kind === 'mcq' ? 'mcq' : 'flashcard',
       termIds: [q.termId], units: t.units, correct, answer: text, chosenTermId, sessionId: session.current, scoreSource: 'objective',
       mistake: { prompt: q.kind === 'mcq' ? q.mcq.prompt : `Type the term: ${redactTerm(t.definition, t)}`, yourAnswer: text || '(blank)', correctAnswer: q.kind === 'mcq' ? q.mcq.options[q.mcq.answerIndex].text : t.term, explanation: t.definition },
@@ -126,7 +131,11 @@ export default function MasteryCheck() {
         </div>
         <div className="card">
           {q.kind === 'typed'
-            ? <TypedQuestion key={`t-${q.termId}`} termId={q.termId} onAnswered={(c, text) => answer(q, c, text)} />
+            ? <TypedQuestion key={`t-${q.termId}`} termId={q.termId} onAnswered={(c, text) => answer(q, c, text)} onOverride={() => {
+                overrideAttempt(lastAttempt.current);
+                outcomeRef.current = { ...outcomeRef.current, [q.termId]: { ...outcomeRef.current[q.termId], typed: true } };
+                setOutcome(outcomeRef.current);
+              }} />
             : <McqQuestion key={q.mcq.id} q={q.mcq} showConfidence={false} onAnswered={(choice) => answer(q, choice === q.mcq.answerIndex, q.mcq.options[choice].text, choice !== q.mcq.answerIndex ? q.mcq.options[choice].termId : undefined)} />}
           {answered && <div className="row" style={{ marginTop: '0.75rem' }}><button type="button" className="primary" onClick={next}>{i + 1 < qs.length ? 'Next question' : 'See results'}</button></div>}
         </div>

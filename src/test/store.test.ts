@@ -1,4 +1,4 @@
-import { exportProgress, getState, importProgress, markCheckPassed, masteryOf, recordAttempt, reloadFromStorage, resetProgress, STORAGE_KEY, updateSettings } from '../lib/store';
+import { exportProgress, getState, importProgress, markCheckPassed, masteryOf, overrideAttempt, recordAttempt, reloadFromStorage, resetProgress, STORAGE_KEY, updateSettings } from '../lib/store';
 import type { RecordInput } from '../lib/store';
 
 const HOUR = 3600_000;
@@ -105,5 +105,32 @@ describe('mastery check', () => {
   it('never marks a term that was never answered', () => {
     markCheckPassed(['ashlar']);
     expect(getState().terms.ashlar).toBeUndefined();
+  });
+});
+
+describe('practically-correct override', () => {
+  it('turns a wrong answer into a correct one and undoes its side effects', () => {
+    const t0 = Date.now() - HOUR;
+    const id = recordAttempt(base({ correct: false, chosenTermId: 'course', mistake: { prompt: 'p', yourAnswer: 'ashler', correctAnswer: 'Ashlar', explanation: 'e' } }), t0);
+    expect(getState().terms.ashlar.lastResult).toBe('incorrect');
+    overrideAttempt(id, t0 + 1000);
+    const tp = getState().terms.ashlar;
+    expect(tp.correct).toBe(1);
+    expect(tp.incorrect).toBe(0);
+    expect(tp.recentErrors).toHaveLength(0);
+    expect(tp.lastResult).toBe('correct');
+    expect(tp.due).toBeGreaterThan(t0 + 20 * HOUR);
+    expect(getState().mistakes).toHaveLength(0);
+    expect(getState().confusions['ashlar|course']).toBeUndefined();
+    const a = getState().attempts.find((x) => x.id === id)!;
+    expect(a.correct).toBe(true);
+    expect(a.overridden).toBe(true);
+  });
+
+  it('does nothing to an answer that was already correct', () => {
+    const id = recordAttempt(base());
+    const before = JSON.stringify(getState().terms.ashlar);
+    overrideAttempt(id);
+    expect(JSON.stringify(getState().terms.ashlar)).toBe(before);
   });
 });

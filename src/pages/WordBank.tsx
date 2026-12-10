@@ -2,7 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { TERM_BY_ID } from '../content/terms';
 import { UNITS } from '../content/units';
 import { WORD_BANKS } from '../content/wordBank';
-import { recordAttempt, startSession, useStore } from '../lib/store';
+import { overrideAttempt, recordAttempt, startSession, useStore } from '../lib/store';
+import { OverrideButton } from '../components/OverrideButton';
 import { shuffle } from '../lib/text';
 import { gradeBlank, type BlankResult } from '../lib/wordbank';
 import type { WordBankSet } from '../types';
@@ -11,6 +12,8 @@ type Fill = { termId?: string; text?: string };
 
 function SetRunner({ set, onExit }: { set: WordBankSet; onExit: () => void }) {
   const [typed, setTyped] = useState(false);
+  const [attemptIds, setAttemptIds] = useState<Record<string, string>>({});
+  const [overridden, setOverridden] = useState<Record<string, boolean>>({});
   const [fills, setFills] = useState<Record<string, Fill>>({});
   const [selected, setSelected] = useState<string | null>(null);
   const [results, setResults] = useState<Record<string, BlankResult> | null>(null);
@@ -32,11 +35,12 @@ function SetRunner({ set, onExit }: { set: WordBankSet; onExit: () => void }) {
 
   const check = () => {
     const out: Record<string, BlankResult> = {};
+    const ids: Record<string, string> = {};
     for (const it of set.items) {
       const r = gradeBlank(it, fills[it.id] ?? {});
       out[it.id] = r;
       const t = TERM_BY_ID[it.answerTermId];
-      recordAttempt({
+      ids[it.id] = recordAttempt({
         itemId: it.id, kind: 'wordbank', format: 'wordbank', termIds: [it.answerTermId], units: t.units, correct: r.correct,
         answer: fills[it.id]?.text ?? (fills[it.id]?.termId ? TERM_BY_ID[fills[it.id].termId!].term : ''), chosenTermId: r.otherTermId,
         sessionId: session.current, scoreSource: 'objective',
@@ -44,6 +48,8 @@ function SetRunner({ set, onExit }: { set: WordBankSet; onExit: () => void }) {
       });
     }
     setResults(out);
+    setAttemptIds(ids);
+    setOverridden({});
   };
 
   const score = results ? Object.values(results).filter((r) => r.correct).length : 0;
@@ -91,7 +97,13 @@ function SetRunner({ set, onExit }: { set: WordBankSet; onExit: () => void }) {
                 </button>
               )}
               <span>{after}</span>
-              {r && <div className={`feedback ${r.correct ? 'good' : 'bad'}`} role="status"><strong>{r.correct ? 'Correct' : 'Incorrect'}</strong>{r.message}</div>}
+              {r && <div className={`feedback ${r.correct ? 'good' : 'bad'}`} role="status"><strong>{r.correct ? 'Correct' : 'Incorrect'}</strong>{r.message}
+                {typed && (!r.correct || overridden[it.id]) && <OverrideButton done={Boolean(overridden[it.id])} onOverride={() => {
+                  overrideAttempt(attemptIds[it.id]);
+                  setOverridden((o) => ({ ...o, [it.id]: true }));
+                  setResults((x) => (x ? { ...x, [it.id]: { ...x[it.id], correct: true, message: `The expected answer is ${TERM_BY_ID[it.answerTermId].term}.` } } : x));
+                }} />}
+              </div>}
             </li>
           );
         })}

@@ -266,6 +266,8 @@ export interface Attempt {
   chosenTermId?: string;
   sessionId: string;
   at: number;
+  /** You changed this answer to correct (“my answer was practically right”). */
+  overridden?: boolean;
 }
 
 export interface TermProgress {

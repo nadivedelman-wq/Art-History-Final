@@ -215,10 +215,12 @@ export interface RecordInput {
   skipSchedule?: boolean;
 }
 
-export function recordAttempt(input: RecordInput, now = Date.now()) {
+/** Records an answer and returns its attempt id (used by overrideAttempt). */
+export function recordAttempt(input: RecordInput, now = Date.now()): string {
+  const id = `a-${now.toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
   setState((s) => {
     const attempt: Attempt = {
-      id: `a-${now.toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+      id,
       itemId: input.itemId, kind: input.kind, format: input.format, termIds: input.termIds, units: input.units,
       correct: input.correct, score: input.score, maxScore: input.maxScore, scoreSource: input.scoreSource,
       confidence: input.confidence, answer: input.answer.slice(0, 5000), chosenTermId: input.chosenTermId,
@@ -247,6 +249,54 @@ export function recordAttempt(input: RecordInput, now = Date.now()) {
       mistakes = s.mistakes.map((m) => (m.itemId === input.itemId && !m.resolved ? { ...m, resolved: true } : m));
     }
     return { ...s, attempts: [...s.attempts, attempt].slice(-5000), terms, confusions, mistakes };
+  });
+  return id;
+}
+
+/**
+ * “My answer was practically correct”: turns an auto-marked wrong answer into a
+ * correct one. Undoes what the wrong answer did (error count, 10-minute retry,
+ * mistake entry, confusion pair) and credits it as a correct answer instead.
+ * The attempt is flagged `overridden` so the change stays visible in your data.
+ */
+export function overrideAttempt(attemptId: string, now = Date.now()) {
+  setState((s) => {
+    const a = s.attempts.find((x) => x.id === attemptId);
+    if (!a || a.correct !== false) return s;
+    const terms = { ...s.terms };
+    for (const id of a.termIds) {
+      const tp = terms[id];
+      if (!tp) continue;
+      const p = { ...tp };
+      p.incorrect = Math.max(0, p.incorrect - 1);
+      p.correct += 1;
+      p.recentErrors = p.recentErrors.filter((t) => t !== a.at);
+      p.correctTimes = [...p.correctTimes, a.at].sort((x, y) => x - y).slice(-10);
+      if (!p.correctSessions.includes(a.sessionId)) p.correctSessions = [...p.correctSessions, a.sessionId].slice(-10);
+      p.ease = Math.min(3, p.ease + 0.2);
+      if (p.lastSeen === a.at) {
+        // it was the latest answer on this term: schedule as a correct answer
+        p.lastResult = 'correct';
+        p.interval = Math.max(1, p.interval);
+        p.due = now + p.interval * DAY;
+      }
+      terms[id] = p;
+    }
+    const confusions = { ...s.confusions };
+    if (a.chosenTermId) {
+      for (const id of a.termIds) {
+        if (id === a.chosenTermId) continue;
+        const key = [id, a.chosenTermId].sort().join('|');
+        if (confusions[key]) confusions[key] -= 1;
+        if (!confusions[key]) delete confusions[key];
+      }
+    }
+    return {
+      ...s,
+      attempts: s.attempts.map((x) => (x.id === attemptId ? { ...x, correct: true, overridden: true } : x)),
+      terms, confusions,
+      mistakes: s.mistakes.filter((m) => m.id !== `m-${attemptId}`),
+    };
   });
 }
 

@@ -3,8 +3,9 @@ import { ARTWORK_BY_ID } from '../content/artworks';
 import { TERM_BY_ID, termName } from '../content/terms';
 import { FilterBar } from '../components/FilterBar';
 import { TermPicture, termPicture } from '../components/TermPicture';
+import { OverrideButton } from '../components/OverrideButton';
 import { DEFAULT_FILTERS, reviewQueue } from '../lib/scheduler';
-import { getState, recordAttempt, startSession, updateSettings, useStore } from '../lib/store';
+import { getState, overrideAttempt, recordAttempt, startSession, updateSettings, useStore } from '../lib/store';
 import { matchTermAnswer, redactTerm, shuffle } from '../lib/text';
 import type { Settings, Term } from '../types';
 
@@ -38,6 +39,8 @@ export default function Flashcards() {
   const [flipped, setFlipped] = useState(false);
   const [typed, setTyped] = useState('');
   const [check, setCheck] = useState<ReturnType<typeof feedbackForMatch> | null>(null);
+  const [attemptId, setAttemptId] = useState('');
+  const [overridden, setOverridden] = useState(false);
   const [results, setResults] = useState<Result[]>([]);
   const session = useRef('');
   const inputRef = useRef<HTMLInputElement>(null);
@@ -70,11 +73,12 @@ export default function Flashcards() {
     if (!t || check) return;
     const fb = feedbackForMatch(typed, t);
     setCheck(fb);
-    recordAttempt({
+    setOverridden(false);
+    setAttemptId(recordAttempt({
       itemId: `recall-${t.id}`, kind: 'recall', format: 'flashcard', termIds: [t.id], units: t.units,
       correct: fb.correct, answer: typed, sessionId: session.current, chosenTermId: fb.other, scoreSource: 'objective',
       mistake: { prompt: redactTerm(t.definition, t), yourAnswer: typed || '(blank)', correctAnswer: t.term, explanation: fb.msg },
-    });
+    }));
     setResults((r) => [...r, { termId: t.id, outcome: fb.correct ? 'known' : 'missed' }]);
   };
   const nextTyped = () => { setI((n) => n + 1); setTyped(''); setCheck(null); };
@@ -179,6 +183,10 @@ export default function Flashcards() {
             <div className={`feedback ${check.correct ? 'good' : 'bad'}`} role="status">
               <strong>{check.correct ? 'Correct' : 'Incorrect'}</strong>
               {check.msg} <div className="muted">Look for: {t.visualCue}</div>
+              {(!check.correct || overridden) && <OverrideButton done={overridden} onOverride={() => {
+                overrideAttempt(attemptId); setOverridden(true); setCheck({ ...check, correct: true, msg: `The expected answer is ${t.term}.` });
+                setResults((r) => r.map((x, k) => (k === r.length - 1 ? { ...x, outcome: 'known' } : x)));
+              }} />}
               <TermPicture t={t} />
             </div>
           )}
