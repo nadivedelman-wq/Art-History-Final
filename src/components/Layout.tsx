@@ -7,6 +7,7 @@ export const NAV: { to: string; label: string; icon: string }[] = [
   { to: '/', label: 'Dashboard', icon: '⌂' },
   { to: '/vocabulary', label: 'Vocabulary', icon: '📖' },
   { to: '/flashcards', label: 'Flashcards', icon: '🂠' },
+  { to: '/mastery-check', label: 'Mastery Check', icon: '★' },
   { to: '/quiz', label: 'Multiple Choice', icon: '☑' },
   { to: '/word-bank', label: 'Word Bank', icon: '▭' },
   { to: '/short-answer', label: 'Short Answer', icon: '✎' },

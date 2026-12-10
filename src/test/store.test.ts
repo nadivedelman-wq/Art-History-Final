@@ -1,4 +1,4 @@
-import { exportProgress, getState, importProgress, masteryOf, recordAttempt, reloadFromStorage, resetProgress, STORAGE_KEY, updateSettings } from '../lib/store';
+import { exportProgress, getState, importProgress, markCheckPassed, masteryOf, recordAttempt, reloadFromStorage, resetProgress, STORAGE_KEY, updateSettings } from '../lib/store';
 import type { RecordInput } from '../lib/store';
 
 const HOUR = 3600_000;
@@ -80,5 +80,30 @@ describe('mastery rule', () => {
     recordAttempt(base({ sessionId: 'd', correct: false }), t0 + 72 * HOUR);
     recordAttempt(base({ sessionId: 'e' }), t0 + 73 * HOUR);
     expect(masteryOf(getState().terms.ashlar, t0 + 74 * HOUR)).toBe('learning');
+  });
+});
+
+describe('mastery check', () => {
+  it('passing a mastery check marks an in-progress term mastered right away', () => {
+    const t0 = Date.now() - 10 * HOUR;
+    recordAttempt(base({ sessionId: 'a', correct: false }), t0);
+    recordAttempt(base({ sessionId: 'check' }), t0 + HOUR);
+    expect(masteryOf(getState().terms.ashlar, t0 + HOUR)).toBe('learning');
+    markCheckPassed(['ashlar'], t0 + HOUR);
+    expect(masteryOf(getState().terms.ashlar, t0 + 2 * HOUR)).toBe('mastered');
+  });
+
+  it('a wrong answer after the check sends the term back to learning', () => {
+    const t0 = Date.now() - 10 * HOUR;
+    recordAttempt(base({ sessionId: 'check' }), t0);
+    markCheckPassed(['ashlar'], t0);
+    recordAttempt(base({ sessionId: 'later', correct: false }), t0 + 2 * HOUR);
+    recordAttempt(base({ sessionId: 'later2' }), t0 + 3 * HOUR);
+    expect(masteryOf(getState().terms.ashlar, t0 + 4 * HOUR)).toBe('learning');
+  });
+
+  it('never marks a term that was never answered', () => {
+    markCheckPassed(['ashlar']);
+    expect(getState().terms.ashlar).toBeUndefined();
   });
 });

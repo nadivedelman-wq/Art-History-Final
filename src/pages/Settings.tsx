@@ -127,6 +127,7 @@ export default function SettingsPage() {
           <li>at least one correct answer 20 or more hours after your first correct answer (delayed recall);</li>
           <li>your most recent answer was correct, and you made no error on it in the last 3 days.</li>
         </ol>
+        <p><strong>Or prove it directly:</strong> in the <strong>Mastery Check</strong>, a term that you get right twice on the first try (typing the term from its definition, and picking its definition from four choices) is marked mastered right away. Any later wrong answer sends it back to learning.</p>
         <p>Terms you have never answered are shown as <strong>not attempted</strong>, never as known. Anything else is <strong>learning</strong>.</p>
         <p><strong>Scheduling:</strong> a wrong answer brings the term back in about 10 minutes. Each correct answer pushes the next review further out (1 day, then roughly 2–3×). Correct answers given with low confidence grow at half speed and are reviewed sooner. Sessions prioritize: overdue items, repeatedly missed terms, low-confidence correct answers, new terms, then the rest. Recently seen questions are avoided, and a different question type is preferred.</p>
         <p><strong>Written work</strong> (short answer, essays, iconography) uses your self-score: 70% or more counts as correct for scheduling.</p>

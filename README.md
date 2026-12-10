@@ -54,6 +54,8 @@ A term is **mastered** only after all of these:
 - one correct answer at least 20 hours after the first correct one;
 - the latest answer was correct, with no error in the last 3 days.
 
+Or prove it directly: in the **Mastery Check** page, a term in progress is marked mastered when you answer two questions on it right on the first try (type the term from its definition, then pick its definition from four choices). A later wrong answer sends it back to in progress.
+
 Terms you have never attempted are always shown as *not attempted*.
 
 Scheduling works like this:

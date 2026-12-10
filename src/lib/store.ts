@@ -168,6 +168,9 @@ export type Mastery = 'unknown' | 'learning' | 'mastered';
  *   1. at least 3 correct answers in 3 different study sessions,
  *   2. at least one “delayed recall”: a correct answer ≥ 20 hours after the first correct answer,
  *   3. the most recent answer was correct, and no error in the last 3 days.
+ * OR, as a direct route: the term passed a Mastery Check (typed recall AND a
+ * multiple-choice question, both right on the first try) and every answer since
+ * has been correct. A later wrong answer takes the term back to LEARNING.
  * UNKNOWN = never attempted. Everything else = LEARNING.
  * Unattempted material is never shown as mastered.
  */
@@ -178,7 +181,17 @@ export function masteryOf(tp: TermProgress | undefined, now = Date.now()): Maste
   const delayed = first !== undefined && tp.correctTimes.some((t) => t - first >= 20 * 60 * 60 * 1000);
   const recentError = tp.recentErrors.some((t) => now - t < 3 * DAY);
   if (sessionsOk && delayed && tp.lastResult === 'correct' && !recentError) return 'mastered';
+  if (tp.checkPassedAt !== undefined && tp.lastResult === 'correct' && !tp.recentErrors.some((t) => t >= tp.checkPassedAt!)) return 'mastered';
   return 'learning';
+}
+
+/** Records that these terms passed a Mastery Check now. */
+export function markCheckPassed(termIds: string[], now = Date.now()) {
+  setState((s) => {
+    const terms = { ...s.terms };
+    for (const id of termIds) if (terms[id]) terms[id] = { ...terms[id], checkPassedAt: now };
+    return { ...s, terms };
+  });
 }
 
 // ---------------- recording ----------------

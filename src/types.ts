@@ -284,6 +284,8 @@ export interface TermProgress {
   interval: number;
   ease: number;
   recentErrors: number[]; // timestamps
+  /** When the term last passed a Mastery Check (both questions right on the first try). */
+  checkPassedAt?: number;
 }
 
 export interface MistakeEntry {

@@ -21,7 +21,7 @@ export default function Dashboard() {
 
       <div className="grid grid-4" style={{ marginBottom: '1rem' }}>
         <div className="card"><div className="stat">{o.mastered}</div><div className="stat-label">terms mastered of {o.total}</div></div>
-        <div className="card"><div className="stat">{o.learning}</div><div className="stat-label">terms in progress</div></div>
+        <div className="card"><div className="stat">{o.learning}</div><div className="stat-label">terms in progress</div>{o.learning > 0 && <Link to="/mastery-check" style={{ fontSize: '0.85rem' }}>Prove them: Mastery Check →</Link>}</div>
         <div className="card"><div className="stat">{o.unknown}</div><div className="stat-label">not attempted yet</div></div>
         <div className="card"><div className="stat">{o.due}</div><div className="stat-label">due for review now</div></div>
         <div className="card"><div className="stat">{pct(o.accuracy7)}</div><div className="stat-label">accuracy, last 7 days ({o.answered7} answers)</div></div>
@@ -46,6 +46,7 @@ export default function Dashboard() {
           <div className="row">
             <Link className="btn primary" to="/quiz">Adaptive quiz</Link>
             <Link className="btn" to="/flashcards">Flashcards</Link>
+            <Link className="btn" to="/mastery-check">Mastery Check</Link>
             <Link className="btn" to="/mistakes">Mistakes</Link>
           </div>
         </section>
