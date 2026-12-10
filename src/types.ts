@@ -331,7 +331,10 @@ export interface MockConfig {
   mcq: number;
   short: number;
   essay: number;
+  /** Iconography: how many works you must analyze… */
   icon: number;
+  /** …chosen from this many options (default 5). */
+  iconChoices?: number;
   weights: { mcq: number; short: number; essay: number; icon: number };
   minutes: number;
   mode: 'exam' | 'practice';

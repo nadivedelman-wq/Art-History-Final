@@ -8,7 +8,7 @@ import { TimerDisplay, useTimer } from '../components/Timer';
 import { ICON_RUBRIC, ICON_STEPS, gradeShortAnswer, wordCount } from '../lib/grading';
 import { hasImage } from '../lib/images';
 import { presentMcq } from '../lib/mcqGen';
-import { DEFAULT_MOCK, gradeObjective, weightedEstimate, type MockInProgress } from '../lib/mock';
+import { DEFAULT_MOCK, gradeObjective, iconRequired, upgradeMock, weightedEstimate, type MockInProgress } from '../lib/mock';
 import { buildMcqSession, DEFAULT_FILTERS } from '../lib/scheduler';
 import { addMockFinal, getState, recordAttempt, saveMockInProgress, startSession, useStore } from '../lib/store';
 import { shuffle } from '../lib/text';
@@ -24,20 +24,20 @@ const SECTION_LABEL: Record<Section, string> = { mcq: 'Multiple choice', short: 
 function build(config: MockConfig): MockInProgress {
   const s = getState();
   const mcqs = buildMcqSession(s, { size: config.mcq, filters: DEFAULT_FILTERS, hasImage }).map((m) => presentMcq(m));
-  const icon = shuffle(practicePool(s.settings.familiarImages, false))[0];
+  const iconOptions = config.icon ? shuffle(practicePool(s.settings.familiarImages, false)).slice(0, Math.max(config.icon, config.iconChoices ?? 5)).map((w) => w.id) : [];
   return {
     config, startedAt: Date.now(), elapsed: 0, mcqs, mcqAnswers: {},
     shortIds: shuffle(SHORT_ANSWERS).slice(0, config.short).map((p) => p.id), shortAnswers: {},
     essayId: config.essay ? shuffle(ESSAYS)[0].id : undefined, essayText: '',
-    iconId: config.icon && icon ? icon.id : undefined, iconAnswers: {}, selfScores: {},
+    iconOptions, iconChosen: [], iconWork: {}, selfScores: {},
   };
 }
 
 function Setup({ onStart }: { onStart: (c: MockConfig) => void }) {
   const [c, setC] = useState<MockConfig>(DEFAULT_MOCK);
-  const num = (k: 'mcq' | 'short' | 'essay' | 'icon' | 'minutes', max: number) => (
-    <label>{k === 'minutes' ? 'Time limit (minutes)' : `${SECTION_LABEL[k as Section]} items`}{' '}
-      <input type="number" min={0} max={max} value={c[k]} style={{ width: 80 }} onChange={(e) => setC({ ...c, [k]: Math.max(0, Math.min(max, Number(e.target.value) || 0)) })} />
+  const num = (k: 'mcq' | 'short' | 'essay' | 'icon' | 'iconChoices' | 'minutes', max: number) => (
+    <label>{k === 'minutes' ? 'Time limit (minutes)' : k === 'icon' ? 'Iconography: analyze' : k === 'iconChoices' ? 'out of' : `${SECTION_LABEL[k as Section]} items`}{' '}
+      <input type="number" min={0} max={max} value={c[k] ?? 5} style={{ width: 80 }} onChange={(e) => setC({ ...c, [k]: Math.max(0, Math.min(max, Number(e.target.value) || 0)) })} />
     </label>
   );
   const wsum = Object.values(c.weights).reduce((a, b) => a + b, 0);
@@ -45,7 +45,8 @@ function Setup({ onStart }: { onStart: (c: MockConfig) => void }) {
     <div className="stack">
       <div className="card stack">
         <h2 style={{ marginTop: 0 }}>Sections</h2>
-        <div className="row">{num('mcq', 60)}{num('short', 8)}{num('essay', 1)}{num('icon', 1)}{num('minutes', 240)}</div>
+        <div className="row">{num('mcq', 60)}{num('short', 8)}{num('essay', 1)}<span className="row">{num('icon', 5)}{num('iconChoices', 8)} <span className="muted">works</span></span>{num('minutes', 240)}</div>
+        <p className="muted" style={{ margin: 0 }}>Iconography works like the real final: you see several unfamiliar works and choose which ones to analyze (default: 2 of 5).</p>
         <fieldset>
           <legend>Mode</legend>
           <label className="row"><input type="radio" name="mock-mode" checked={c.mode === 'exam'} onChange={() => setC({ ...c, mode: 'exam' })} /> Exam mode: no feedback until you submit</label>
@@ -74,12 +75,14 @@ function Results({ m, onDone }: { m: MockInProgress; onDone: () => void }) {
   const shortMax = m.shortIds.reduce((s, id) => s + (SHORT_ANSWERS.find((p) => p.id === id)?.rubric.total ?? 0), 0);
   const shortEarned = m.shortIds.every((id) => scores[id] !== undefined) && m.shortIds.length ? m.shortIds.reduce((s, id) => s + (scores[id] ?? 0), 0) : null;
   const essayEarned = m.essayId && scores[m.essayId] !== undefined ? scores[m.essayId] : null;
-  const iconEarned = m.iconId && scores[m.iconId] !== undefined ? scores[m.iconId] : null;
+  const iconNeed = iconRequired(m);
+  // Missing analyses (fewer chosen than required) count as 0, as on the real exam.
+  const iconEarned = m.iconChosen.every((id) => scores[id] !== undefined) ? m.iconChosen.reduce((s, id) => s + (scores[id] ?? 0), 0) : null;
   const est = weightedEstimate([
     { key: 'mcq', earned: obj.earned, possible: obj.possible },
     { key: 'short', earned: shortEarned, possible: shortMax },
     { key: 'essay', earned: essayEarned, possible: m.essayId ? ESSAY_TOTAL : 0 },
-    { key: 'icon', earned: iconEarned, possible: m.iconId ? 20 : 0 },
+    { key: 'icon', earned: iconEarned, possible: iconNeed * 20 },
   ], m.config.weights);
   const setScore = (id: string, max: number, v: string) => setScores((s) => ({ ...s, [id]: Math.max(0, Math.min(max, Number(v) || 0)) }));
   const ScoreInput = ({ id, max, label }: { id: string; max: number; label: string }) => (
@@ -92,7 +95,8 @@ function Results({ m, onDone }: { m: MockInProgress; onDone: () => void }) {
       writing: [
         ...m.shortIds.map((id) => ({ id, label: 'Short answer', earned: scores[id] ?? null, possible: SHORT_ANSWERS.find((p) => p.id === id)?.rubric.total ?? 0, source: 'self' })),
         ...(m.essayId ? [{ id: m.essayId, label: 'Essay', earned: scores[m.essayId] ?? null, possible: ESSAY_TOTAL, source: 'self' }] : []),
-        ...(m.iconId ? [{ id: m.iconId, label: 'Iconography', earned: scores[m.iconId] ?? null, possible: 20, source: 'self' }] : []),
+        ...m.iconChosen.map((id) => ({ id, label: 'Iconography', earned: scores[id] ?? null, possible: 20, source: 'self' })),
+        ...Array.from({ length: Math.max(0, iconNeed - m.iconChosen.length) }, (_, i) => ({ id: `icon-missing-${i}`, label: 'Iconography (not written)', earned: 0, possible: 20, source: 'self' })),
       ],
     });
     setSaved(true);
@@ -149,17 +153,26 @@ function Results({ m, onDone }: { m: MockInProgress; onDone: () => void }) {
           </div>
         );
       })()}
-      {m.iconId && UNSEEN_BY_ID[m.iconId] && (
-        <div className="card">
-          <h3 style={{ marginTop: 0 }}>Iconography: {UNSEEN_BY_ID[m.iconId].title}</h3>
-          <p>{UNSEEN_BY_ID[m.iconId].culture} · {UNSEEN_BY_ID[m.iconId].period}</p>
+      {m.iconChosen.map((id) => UNSEEN_BY_ID[id] && (
+        <div key={id} className="card">
+          <h3 style={{ marginTop: 0 }}>Iconography: {UNSEEN_BY_ID[id].title}</h3>
+          <p>{UNSEEN_BY_ID[id].culture} · {UNSEEN_BY_ID[id].period}</p>
           <details><summary>Your analysis and the sample analysis</summary>
-            {ICON_STEPS.map((s) => <p key={s.id}><strong>{s.label}</strong><br />{m.iconAnswers[s.id] || <em>(blank)</em>}</p>)}
-            <p><strong>Sample:</strong> {UNSEEN_BY_ID[m.iconId].sampleAnalysis}</p>
+            {ICON_STEPS.map((s) => <p key={s.id}><strong>{s.label}</strong><br />{m.iconWork[id]?.[s.id] || <em>(blank)</em>}</p>)}
+            <p><strong>Sample:</strong> {UNSEEN_BY_ID[id].sampleAnalysis}</p>
             <ul>{ICON_RUBRIC.map((c) => <li key={c.id}><strong>{c.label} ({c.points})</strong>: {c.description}</li>)}</ul>
           </details>
-          <ScoreInput id={m.iconId} max={20} label="the analysis" />
+          <ScoreInput id={id} max={20} label="the analysis" />
         </div>
+      ))}
+      {iconNeed > m.iconChosen.length && (
+        <div className="feedback warn"><strong>Iconography incomplete</strong>You analyzed {m.iconChosen.length} of the {iconNeed} required works. Each missing analysis counts as 0/20.</div>
+      )}
+      {m.iconOptions.length > m.iconChosen.length && (
+        <details className="card">
+          <summary>The iconography options you did not choose</summary>
+          <ul>{m.iconOptions.filter((id) => !m.iconChosen.includes(id)).map((id) => UNSEEN_BY_ID[id] && <li key={id}><strong>{UNSEEN_BY_ID[id].title}</strong> · {UNSEEN_BY_ID[id].culture} · {UNSEEN_BY_ID[id].period}<div className="muted">{UNSEEN_BY_ID[id].sampleAnalysis}</div></li>)}</ul>
+        </details>
       )}
       <div className="row">
         <button type="button" className="primary" onClick={save} disabled={saved}>{saved ? 'Saved to history' : 'Save result to history'}</button>
@@ -171,7 +184,7 @@ function Results({ m, onDone }: { m: MockInProgress; onDone: () => void }) {
 
 function Runner({ m, setM, onSubmit }: { m: MockInProgress; setM: (f: (x: MockInProgress) => MockInProgress) => void; onSubmit: () => void }) {
   const timer = useTimer(m.elapsed);
-  const [sec, setSec] = useState<Section>(SECTIONS.find((s) => (s === 'mcq' ? m.mcqs.length : s === 'short' ? m.shortIds.length : s === 'essay' ? m.essayId : m.iconId)) ?? 'mcq');
+  const [sec, setSec] = useState<Section>(SECTIONS.find((s) => (s === 'mcq' ? m.mcqs.length : s === 'short' ? m.shortIds.length : s === 'essay' ? m.essayId : m.iconOptions.length)) ?? 'mcq');
   useEffect(() => { timer.start(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const elapsedRef = useRef(timer.elapsed);
   elapsedRef.current = timer.elapsed;
@@ -181,11 +194,12 @@ function Runner({ m, setM, onSubmit }: { m: MockInProgress; setM: (f: (x: MockIn
     return () => clearInterval(id);
   }, [setM]);
   const limit = m.config.minutes * 60;
-  const avail = SECTIONS.filter((s) => (s === 'mcq' ? m.mcqs.length : s === 'short' ? m.shortIds.length : s === 'essay' ? m.essayId : m.iconId));
+  const avail = SECTIONS.filter((s) => (s === 'mcq' ? m.mcqs.length : s === 'short' ? m.shortIds.length : s === 'essay' ? m.essayId : m.iconOptions.length));
   const answeredMcq = Object.keys(m.mcqAnswers).length;
   const submit = async () => {
     const unanswered = m.mcqs.length - answeredMcq;
-    if (!await askConfirm(`Submit the mock final?${unanswered ? ` ${unanswered} multiple-choice question(s) are unanswered.` : ''}`)) return;
+    const iconShort = iconRequired(m) - m.iconChosen.length;
+    if (!await askConfirm(`Submit the mock final?${unanswered ? ` ${unanswered} multiple-choice question(s) are unanswered.` : ''}${iconShort > 0 ? ` You still need to choose ${iconShort} more iconography work(s).` : ''}`)) return;
     setM((x) => ({ ...x, elapsed: timer.elapsed }));
     onSubmit();
   };
@@ -204,7 +218,7 @@ function Runner({ m, setM, onSubmit }: { m: MockInProgress; setM: (f: (x: MockIn
       <div className="tabs" role="tablist" aria-label="Exam sections">
         {avail.map((s) => (
           <button key={s} type="button" role="tab" aria-selected={sec === s} onClick={() => setSec(s)}>
-            {SECTION_LABEL[s]}{s === 'mcq' ? ` (${answeredMcq}/${m.mcqs.length})` : ''}
+            {SECTION_LABEL[s]}{s === 'mcq' ? ` (${answeredMcq}/${m.mcqs.length})` : s === 'icon' ? ` (${m.iconChosen.length}/${iconRequired(m)} chosen)` : ''}
           </button>
         ))}
       </div>
@@ -246,20 +260,63 @@ function Runner({ m, setM, onSubmit }: { m: MockInProgress; setM: (f: (x: MockIn
             </div>
           );
         })()}
-        {sec === 'icon' && m.iconId && UNSEEN_BY_ID[m.iconId] && (
-          <div className="grid grid-2" style={{ alignItems: 'start' }}>
-            <ArtImage id={m.iconId} alt={UNSEEN_BY_ID[m.iconId].neutralAlt} hideMeta />
-            <div className="stack">
-              {ICON_STEPS.map((s) => (
-                <div key={s.id}>
-                  <label htmlFor={`mock-icon-${s.id}`}><strong>{s.label}</strong></label>
-                  <textarea id={`mock-icon-${s.id}`} rows={3} value={m.iconAnswers[s.id] ?? ''} onChange={(e) => setM((x) => ({ ...x, iconAnswers: { ...x.iconAnswers, [s.id]: e.target.value } }))} />
-                </div>
-              ))}
+        {sec === 'icon' && m.iconOptions.length > 0 && <IconSection m={m} setM={setM} />}
+      </div>
+    </div>
+  );
+}
+
+function IconSection({ m, setM }: { m: MockInProgress; setM: (f: (x: MockInProgress) => MockInProgress) => void }) {
+  const need = iconRequired(m);
+  const full = m.iconChosen.length >= need;
+  const toggle = (id: string) => setM((x) => {
+    if (x.iconChosen.includes(id)) return { ...x, iconChosen: x.iconChosen.filter((c) => c !== id) };
+    if (x.iconChosen.length >= iconRequired(x)) return x;
+    return { ...x, iconChosen: [...x.iconChosen, id] };
+  });
+  return (
+    <div className="stack">
+      <div className="card">
+        <h2 style={{ marginTop: 0 }}>Choose {need} of these {m.iconOptions.length} works to analyze</h2>
+        <p className="muted" style={{ marginTop: 0 }}>Pick the works whose symbols and context you can explain best. You can change your choice; writing for an unchosen work is kept but not scored. Chosen: {m.iconChosen.length} of {need}.</p>
+        <div className="grid grid-3">
+          {m.iconOptions.map((id, i) => {
+            const w = UNSEEN_BY_ID[id];
+            if (!w) return null;
+            const chosen = m.iconChosen.includes(id);
+            return (
+              <div key={id} className="card" style={chosen ? { outline: '2px solid var(--accent)' } : undefined}>
+                <ArtImage id={id} alt={w.neutralAlt} thumb />
+                <label className="row" style={{ marginTop: '0.5rem' }}>
+                  <input type="checkbox" checked={chosen} disabled={!chosen && full} onChange={() => toggle(id)} />
+                  Option {String.fromCharCode(65 + i)}{chosen ? ': chosen' : ''}
+                </label>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+      {m.iconChosen.map((id) => {
+        const w = UNSEEN_BY_ID[id];
+        if (!w) return null;
+        const letter = String.fromCharCode(65 + m.iconOptions.indexOf(id));
+        return (
+          <div key={id} className="card">
+            <h3 style={{ marginTop: 0 }}>Option {letter}</h3>
+            <div className="grid grid-2" style={{ alignItems: 'start' }}>
+              <ArtImage id={id} alt={w.neutralAlt} hideMeta />
+              <div className="stack">
+                {ICON_STEPS.map((s) => (
+                  <div key={s.id}>
+                    <label htmlFor={`mock-icon-${id}-${s.id}`}><strong>{s.label}</strong></label>
+                    <textarea id={`mock-icon-${id}-${s.id}`} rows={3} value={m.iconWork[id]?.[s.id] ?? ''} onChange={(e) => setM((x) => ({ ...x, iconWork: { ...x.iconWork, [id]: { ...x.iconWork[id], [s.id]: e.target.value } } }))} />
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
-        )}
-      </div>
+        );
+      })}
     </div>
   );
 }
@@ -267,7 +324,7 @@ function Runner({ m, setM, onSubmit }: { m: MockInProgress; setM: (f: (x: MockIn
 export default function MockFinal() {
   const stored = useStore((s) => s.mockInProgress) as MockInProgress | undefined;
   const history = useStore((s) => s.mockFinals);
-  const [m, setMState] = useState<MockInProgress | undefined>(stored);
+  const [m, setMState] = useState<MockInProgress | undefined>(stored ? upgradeMock(stored) : undefined);
   const setM = useCallback((f: (x: MockInProgress) => MockInProgress) => setMState((x) => (x ? f(x) : x)), []);
   // persist every change so a reload resumes the exam where it was
   useEffect(() => { if (m) saveMockInProgress(m); }, [m]);
