@@ -1,3 +1,4 @@
+import { askConfirm } from '../components/ConfirmDialog';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ESSAYS, ESSAY_RUBRIC, ESSAY_TOTAL } from '../content/essays';
 import { SHORT_ANSWERS } from '../content/shortAnswers';
@@ -182,9 +183,9 @@ function Runner({ m, setM, onSubmit }: { m: MockInProgress; setM: (f: (x: MockIn
   const limit = m.config.minutes * 60;
   const avail = SECTIONS.filter((s) => (s === 'mcq' ? m.mcqs.length : s === 'short' ? m.shortIds.length : s === 'essay' ? m.essayId : m.iconId));
   const answeredMcq = Object.keys(m.mcqAnswers).length;
-  const submit = () => {
+  const submit = async () => {
     const unanswered = m.mcqs.length - answeredMcq;
-    if (!confirm(`Submit the mock final?${unanswered ? ` ${unanswered} multiple-choice question(s) are unanswered.` : ''}`)) return;
+    if (!await askConfirm(`Submit the mock final?${unanswered ? ` ${unanswered} multiple-choice question(s) are unanswered.` : ''}`)) return;
     setM((x) => ({ ...x, elapsed: timer.elapsed }));
     onSubmit();
   };

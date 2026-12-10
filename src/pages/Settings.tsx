@@ -1,3 +1,4 @@
+import { askConfirm } from '../components/ConfirmDialog';
 import { useRef, useState } from 'react';
 import { aiAvailable } from '../components/AiFeedback';
 import { exportProgress, importProgress, resetProgress, updateSettings, useStore } from '../lib/store';
@@ -25,12 +26,31 @@ export default function SettingsPage() {
     URL.revokeObjectURL(url);
     setMsg({ kind: 'good', text: 'Progress exported.' });
   };
+  const [pasted, setPasted] = useState('');
+  const doCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(exportProgress());
+      setMsg({ kind: 'good', text: 'Backup copied. Paste it into a note or document to keep it safe.' });
+    } catch {
+      setMsg({ kind: 'bad', text: 'Copying was blocked here. Use “Export progress” instead.' });
+    }
+  };
+  const importText = async (text: string, from: string) => {
+    if (!await askConfirm('Importing replaces ALL current progress in this browser with the backup’s contents. Continue?')) return;
+    importProgress(text);
+    setMsg({ kind: 'good', text: `Imported progress from ${from}.` });
+  };
+  const doPaste = async () => {
+    try {
+      await importText(pasted, 'the pasted backup');
+      setPasted('');
+    } catch (e) {
+      setMsg({ kind: 'bad', text: `Import failed: ${e instanceof Error ? e.message : 'invalid backup'}. Your existing progress was not changed.` });
+    }
+  };
   const doImport = async (f: File) => {
     try {
-      const text = await f.text();
-      if (!confirm('Importing replaces ALL current progress in this browser with the file’s contents. Continue?')) return;
-      importProgress(text);
-      setMsg({ kind: 'good', text: `Imported progress from ${f.name}.` });
+      await importText(await f.text(), f.name);
     } catch (e) {
       setMsg({ kind: 'bad', text: `Import failed: ${e instanceof Error ? e.message : 'invalid file'}. Your existing progress was not changed.` });
     } finally {
@@ -55,6 +75,12 @@ export default function SettingsPage() {
         <p className="muted" style={{ margin: 0 }}>Iconography works marked “already seen”: {settings.familiarImages.length} {settings.familiarImages.length > 0 && <button type="button" className="link" onClick={() => updateSettings({ familiarImages: [] })}>clear</button>}</p>
       </section>
 
+      {import.meta.env.VITE_ARTIFACT ? (
+      <section className="card stack">
+        <h2 style={{ marginTop: 0 }}>Optional AI practice feedback</h2>
+        <p>Not available in this hosted copy. It needs the small server that runs on your own computer: see the README.</p>
+      </section>
+      ) : (
       <section className="card stack">
         <h2 style={{ marginTop: 0 }}>Optional AI practice feedback</h2>
         <p>Off by default. When on, short answers, essays and iconography analyses get a <em>Send for AI feedback</em> button. Nothing is sent until you press it, and each request goes through a server on your own computer that holds your API credential (never this web page).</p>
@@ -65,6 +91,7 @@ export default function SettingsPage() {
         </div>
         <p className="notice">AI feedback is practice feedback, not your professor’s grade. It can be wrong.</p>
       </section>
+      )}
 
       <section className="card stack">
         <h2 style={{ marginTop: 0 }}>Your data</h2>
@@ -73,7 +100,14 @@ export default function SettingsPage() {
           <button type="button" className="primary" onClick={doExport}>Export progress (JSON)</button>
           <label className="btn" htmlFor="import-file">Import progress…</label>
           <input id="import-file" ref={fileRef} type="file" accept="application/json,.json" className="sr-only" onChange={(e) => e.target.files?.[0] && doImport(e.target.files[0])} />
+          <button type="button" onClick={doCopy}>Copy backup</button>
         </div>
+        <details>
+          <summary>Restore from a copied backup</summary>
+          <label htmlFor="paste-backup" className="sr-only">Paste a copied backup</label>
+          <textarea id="paste-backup" rows={4} value={pasted} onChange={(e) => setPasted(e.target.value)} placeholder="Paste a backup you copied earlier…" />
+          <button type="button" onClick={doPaste} disabled={!pasted.trim()}>Restore pasted backup</button>
+        </details>
         <details>
           <summary style={{ color: 'var(--bad)' }}>Reset all progress</summary>
           <p>This permanently deletes all answers, mistakes, drafts and mock results in this browser. Settings are kept. Type <strong>RESET</strong> to confirm.</p>

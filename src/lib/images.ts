@@ -10,7 +10,10 @@ import type { ImageAsset } from '../types';
 const manifest = manifestJson as Record<string, ImageAsset>;
 
 export function imageFor(id: string): ImageAsset | undefined {
-  return manifest[id];
+  const m = manifest[id];
+  if (!m) return undefined;
+  // Resolve against the build's base path so the site also works from a sub-folder.
+  return { ...m, src: import.meta.env.BASE_URL + m.src.replace(/^\//, '') };
 }
 
 export function hasImage(id: string): boolean {

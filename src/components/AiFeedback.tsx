@@ -14,6 +14,7 @@ export interface AiResult {
 
 let statusCache: Promise<boolean> | null = null;
 export function aiAvailable(): Promise<boolean> {
+  if (import.meta.env.VITE_ARTIFACT) return Promise.resolve(false);
   statusCache ??= fetch('/api/status')
     .then((r) => (r.ok ? r.json() : { available: false }))
     .then((j) => Boolean(j.available))

@@ -13,7 +13,8 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test --trace off",
     "audit:content": "tsx scripts/audit.ts",
-    "fetch:images": "node scripts/fetch-images.mjs"
+    "fetch:images": "node scripts/fetch-images.mjs",
+    "build:artifact": "tsc -b && vite build --mode artifact --base ./ --outDir dist-artifact && node scripts/shrink-images.mjs dist-artifact/images"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",

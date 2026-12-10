@@ -230,3 +230,6 @@ details > summary { cursor: pointer; font-weight: 600; padding: 0.3rem 0; }
 .tabs button[aria-selected='true'] { border-bottom-color: var(--accent); font-weight: 600; }
 .notice { font-size: 0.85rem; color: var(--muted); border-left: 3px solid var(--border); padding-left: 0.6rem; }
 .option:disabled { opacity: 1; cursor: default; }
+
+.confirm-backdrop { position: fixed; inset: 0; background: rgb(0 0 0 / 0.45); display: grid; place-items: center; z-index: 100; padding: 1rem; }
+.confirm-box { max-width: 28rem; width: 100%; }

@@ -1,3 +1,4 @@
+import { ConfirmHost } from './ConfirmDialog';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { updateSettings, useStore } from '../lib/store';
@@ -86,6 +87,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <main id="main" className="main" tabIndex={-1}>
         {children}
       </main>
+      <ConfirmHost />
     </div>
   );
 }

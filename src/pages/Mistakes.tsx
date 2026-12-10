@@ -1,3 +1,4 @@
+import { askConfirm } from '../components/ConfirmDialog';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { termName } from '../content/terms';
@@ -43,7 +44,7 @@ export default function Mistakes() {
               {m.explanation && <p className="muted">{m.explanation}</p>}
               <div className="row">
                 {!m.resolved && <button type="button" onClick={() => resolveMistake(m.id)}>Mark resolved</button>}
-                <button type="button" className="danger" onClick={() => { if (confirm('Delete this entry?')) deleteMistake(m.id); }}>Delete</button>
+                <button type="button" className="danger" onClick={async () => { if (await askConfirm('Delete this entry?')) deleteMistake(m.id); }}>Delete</button>
               </div>
             </li>
           ))}

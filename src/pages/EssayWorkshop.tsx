@@ -1,3 +1,4 @@
+import { askConfirm } from '../components/ConfirmDialog';
 import { useEffect, useRef, useState } from 'react';
 import { ARTWORK_BY_ID } from '../content/artworks';
 import { ESSAYS, ESSAY_RUBRIC, ESSAY_TOTAL } from '../content/essays';
@@ -113,7 +114,7 @@ function Workshop({ p, onExit }: { p: EssayPrompt; onExit: () => void }) {
             {revisions.map((r, i) => (
               <li key={r.at}>
                 {new Date(r.at).toLocaleString()} · {wordCount(r.text)} words
-                <button type="button" className="link" style={{ marginLeft: '0.5rem' }} onClick={() => { if (confirm('Replace the current text with this revision?')) setText(r.text); }}>Restore</button>
+                <button type="button" className="link" style={{ marginLeft: '0.5rem' }} onClick={async () => { if (await askConfirm('Replace the current text with this revision?')) setText(r.text); }}>Restore</button>
                 {i === revisions.length - 1 && <span className="muted"> (latest)</span>}
               </li>
             ))}
