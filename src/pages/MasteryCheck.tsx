@@ -1,5 +1,5 @@
-import { useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { TERMS, TERM_BY_ID } from '../content/terms';
 import { presentMcq, reverseQuestion } from '../lib/mcqGen';
 import { heatStatus } from '../lib/stats';
@@ -62,8 +62,13 @@ export default function MasteryCheck() {
   const selected = picked ?? new Set(inProgress.map((t) => t.id));
   const toggle = (id: string) => { const n = new Set(selected); if (n.has(id)) n.delete(id); else n.add(id); setPicked(n); };
 
-  const start = () => {
-    const ids = inProgress.map((t) => t.id).filter((id) => selected.has(id));
+  const location = useLocation();
+  const fromCram = (location.state as { termIds?: string[] } | null)?.termIds?.filter((id) => TERM_BY_ID[id]);
+  // arriving from Cram Mode's 3-minute timer: start right away on exactly those terms
+  useEffect(() => { if (fromCram?.length) start(fromCram); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const start = (only?: string[]) => {
+    const ids = only ?? inProgress.map((t) => t.id).filter((id) => selected.has(id));
     session.current = startSession('mastery-check');
     outcomeRef.current = {};
     setQs(buildQuestions(ids)); setI(0); setAnswered(false); setOutcome({}); setPassed(null);
@@ -170,7 +175,7 @@ export default function MasteryCheck() {
               );
             })}
           </div>
-          <div><button type="button" className="primary" onClick={start} disabled={count === 0}>Quiz me on {count} term{count === 1 ? '' : 's'} ({count * 2} questions)</button></div>
+          <div><button type="button" className="primary" onClick={() => start()} disabled={count === 0}>Quiz me on {count} term{count === 1 ? '' : 's'} ({count * 2} questions)</button></div>
         </div>
       )}
     </div>

@@ -11,7 +11,7 @@
 ### Fastest plan when you're short on time
 
 1. **Do 2–3 batches, then rest 5 minutes.** Short rounds with breaks beat one long session, especially when you're tired.
-2. **After each break, run a Mastery Check** on what you just crammed. Having to recall it after a gap is what makes it stick.
+2. **After each batch, tap ⏱ Mastery check in 3:00.** A timer starts, and when it reaches 0:00 a Mastery Check on exactly the terms you just learned unlocks. Having to recall them after a gap is what makes them stick. You can keep cramming while it counts down.
 3. **Before bed, do one more round** of anything you missed. Sleep helps lock in what you studied right before it.
 4. **Next morning, Mastery Check again.** Anything that passes is done; re-cram the rest.
 5. **Go unit by unit** (the Unit menu above). Terms from the same unit are easier to remember together.

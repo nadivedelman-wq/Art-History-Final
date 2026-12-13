@@ -243,3 +243,7 @@ details > summary { cursor: pointer; font-weight: 600; padding: 0.3rem 0; }
 .term-pic .credit { font-size: 0.72rem; }
 .flashcard.has-pic, .flashcard.has-pic .flashcard-inner { min-height: 500px; }
 .flashcard.has-pic .flashcard-face.back { overflow-y: auto; justify-content: safe center; }
+
+/* Cram Mode: 3-minute mastery check countdown */
+.countdown { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
+.countdown-time { font-variant-numeric: tabular-nums; font-size: 1.6rem; font-weight: 700; }

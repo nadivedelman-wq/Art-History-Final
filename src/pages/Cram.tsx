@@ -4,6 +4,8 @@ import { TERMS, TERM_BY_ID, termName } from '../content/terms';
 import { UNITS } from '../content/units';
 import { TermPicture } from '../components/TermPicture';
 import { Markdown } from '../components/Markdown';
+import { CheckCountdown } from '../components/CheckCountdown';
+import { loadPendingCheck, savePendingCheck, scheduleCheck, type PendingCheck } from '../lib/pendingCheck';
 import cramPlan from '../content/guides/cram-plan.md?raw';
 import { heatStatus } from '../lib/stats';
 import { recordAttempt, startSession, useStore } from '../lib/store';
@@ -33,6 +35,19 @@ export default function Cram() {
   const [shown, setShown] = useState(false);
   const [learned, setLearned] = useState(0);
   const firstDone = useRef<Set<string>>(new Set());
+  const [learnedIds, setLearnedIds] = useState<string[]>([]);
+  const [scheduled, setScheduled] = useState<Set<string>>(new Set());
+  const [pending, setPendingState] = useState<PendingCheck | null>(() => loadPendingCheck());
+  const setPending = (p: PendingCheck | null) => { savePendingCheck(p); setPendingState(p); };
+  const unscheduled = learnedIds.filter((x) => !scheduled.has(x));
+  const schedule = () => {
+    setPending(scheduleCheck(pending, unscheduled));
+    setScheduled((x) => new Set([...x, ...unscheduled]));
+  };
+  const banner = pending && <CheckCountdown pending={pending} onCancel={() => setPending(null)} onStart={() => setPending(null)} />;
+  const scheduleButton = unscheduled.length > 0 && (
+    <button type="button" onClick={schedule}>⏱ Mastery check on {pending ? `${unscheduled.length} more` : `these ${unscheduled.length}`} term{unscheduled.length === 1 ? '' : 's'} in 3:00</button>
+  );
   const session = useRef('');
 
   const pool = useMemo(() => TERMS.filter((t) => (!unit || t.units.includes(unit)) && (which === 'all' || heatStatus(s, t.id) !== 'mastered')), [s, unit, which]);
@@ -44,7 +59,7 @@ export default function Cram() {
     for (let k = 0; k < ids.length; k += BATCH) out.push(ids.slice(k, k + BATCH));
     session.current = startSession('cram');
     firstDone.current = new Set();
-    setBatches(out); setB(0); setQueue(out[0] ?? []); setStreak({}); setShown(false); setLearned(0);
+    setBatches(out); setB(0); setQueue(out[0] ?? []); setStreak({}); setShown(false); setLearned(0); setLearnedIds([]); setScheduled(new Set());
   };
 
   const id = queue[0];
@@ -63,7 +78,7 @@ export default function Cram() {
     const n = got ? (streak[t.id] ?? 0) + 1 : 0;
     setStreak((x) => ({ ...x, [t.id]: n }));
     const rest = queue.slice(1);
-    if (got && n >= 2) { setQueue(rest); setLearned((l) => l + 1); }
+    if (got && n >= 2) { setQueue(rest); setLearned((l) => l + 1); setLearnedIds((x) => (x.includes(t.id) ? x : [...x, t.id])); }
     else { const at = Math.min(got ? 4 : 2, rest.length); setQueue([...rest.slice(0, at), t.id, ...rest.slice(at)]); }
     setShown(false);
   };
@@ -85,6 +100,7 @@ export default function Cram() {
     return (
       <div>
         <h1>Cram Mode</h1>
+        {banner}
         <p>The fastest way through the terms: <strong>{BATCH} terms at a time</strong>. Say the answer in your head (or out loud), flip, and be honest. A missed term comes right back two cards later, and a term leaves the batch only when you get it right <strong>twice in a row</strong>. Each card shows the picture and the “look for” clue, which make terms stick faster than definitions alone.</p>
         <div className="card stack">
           <label>Unit{' '}
@@ -120,13 +136,16 @@ export default function Cram() {
     return (
       <div>
         <h1>{last ? 'All batches done' : `Batch ${b + 1} of ${batches.length} done`}</h1>
+        {banner}
         <div className="card stack">
           <p style={{ margin: 0 }}><strong>{learned}</strong> of {total} terms drilled to two-in-a-row.</p>
           <p className="muted" style={{ margin: 0 }}>Just learned: {batches[b].map((x) => termName(x)).join(', ')}.</p>
           {last
             ? <p style={{ margin: 0 }}>Now rest, then come back in a few hours and run a <Link to="/mastery-check">Mastery Check</Link> to lock these in. Recalling after a break is what makes memory last.</p>
             : <p className="muted" style={{ margin: 0 }}>Tip: every 2–3 batches, take a 5-minute break, then do a quick <Link to="/mastery-check">Mastery Check</Link> on what you just learned.</p>}
+          {unscheduled.length > 0 && <p style={{ margin: 0 }}>Test yourself on what you just learned after a short gap: start a 3-minute timer, and a Mastery Check on these terms unlocks when it ends. You can keep cramming meanwhile.</p>}
           <div className="row">
+            {scheduleButton}
             {!last && <button type="button" className="primary" onClick={() => { setB(b + 1); setQueue(batches[b + 1]); setStreak({}); setShown(false); }}>Next batch</button>}
             <button type="button" onClick={() => setBatches(null)}>Stop</button>
           </div>
@@ -141,6 +160,7 @@ export default function Cram() {
         <h1>Cram Mode</h1>
         <span className="muted">Batch {b + 1} of {batches.length} · {queue.length} left in batch · {learned}/{total} learned</span>
       </div>
+      {banner}
       <div className="card stack" style={{ textAlign: 'center' }}>
         {dir === 'def-term'
           ? <p style={{ fontSize: '1.15rem', margin: 0 }}>{redactTerm(t.definition, t)}</p>
