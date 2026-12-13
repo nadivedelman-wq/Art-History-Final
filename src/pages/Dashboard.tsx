@@ -44,7 +44,8 @@ export default function Dashboard() {
             </ol>
           )}
           <div className="row">
-            <Link className="btn primary" to="/quiz">Adaptive quiz</Link>
+            <Link className="btn primary" to="/cram">Cram Mode</Link>
+            <Link className="btn" to="/quiz">Adaptive quiz</Link>
             <Link className="btn" to="/flashcards">Flashcards</Link>
             <Link className="btn" to="/mastery-check">Mastery Check</Link>
             <Link className="btn" to="/mistakes">Mistakes</Link>
