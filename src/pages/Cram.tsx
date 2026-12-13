@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { TERMS, TERM_BY_ID, termName } from '../content/terms';
 import { UNITS } from '../content/units';
 import { TermPicture } from '../components/TermPicture';
+import { Markdown } from '../components/Markdown';
+import cramPlan from '../content/guides/cram-plan.md?raw';
 import { heatStatus } from '../lib/stats';
 import { recordAttempt, startSession, useStore } from '../lib/store';
 import { redactTerm } from '../lib/text';
@@ -104,6 +106,9 @@ export default function Cram() {
           <div><button type="button" className="primary" onClick={start} disabled={!pool.length}>Start cramming {pool.length} terms ({Math.ceil(pool.length / BATCH)} batches of {BATCH})</button></div>
           {!pool.length && <p className="muted" style={{ margin: 0 }}>Nothing left here: every term in this choice is mastered.</p>}
         </div>
+        <section className="card prose" style={{ marginTop: '1rem' }}>
+          <Markdown source={cramPlan} />
+        </section>
       </div>
     );
   }
