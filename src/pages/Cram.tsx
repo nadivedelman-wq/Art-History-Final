@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { TERMS, TERM_BY_ID, termName } from '../content/terms';
-import { UNITS } from '../content/units';
+import { UNITS, UNIT_BY_ID } from '../content/units';
 import { TermPicture } from '../components/TermPicture';
 import { Markdown } from '../components/Markdown';
 import { CheckCountdown } from '../components/CheckCountdown';
@@ -27,6 +27,8 @@ export default function Cram() {
   const s = useStore((x) => x);
   const [unit, setUnit] = useState<UnitId | ''>('');
   const [which, setWhich] = useState<'not-mastered' | 'all'>('not-mastered');
+  // the final's multiple choice and short answer come only from 2nd-half units
+  const [secondHalf, setSecondHalf] = useState(true);
   const [dir, setDir] = useState<Dir>('def-term');
   const [batches, setBatches] = useState<string[][] | null>(null);
   const [b, setB] = useState(0);
@@ -50,7 +52,7 @@ export default function Cram() {
   );
   const session = useRef('');
 
-  const pool = useMemo(() => TERMS.filter((t) => (!unit || t.units.includes(unit)) && (which === 'all' || heatStatus(s, t.id) !== 'mastered')), [s, unit, which]);
+  const pool = useMemo(() => TERMS.filter((t) => (!unit || t.units.includes(unit)) && (!secondHalf || t.units.some((u) => UNIT_BY_ID[u].scope === 'new')) && (which === 'all' || heatStatus(s, t.id) !== 'mastered')), [s, unit, which, secondHalf]);
 
   const start = () => {
     // keep the glossary order so related terms land in the same batch
@@ -109,6 +111,7 @@ export default function Cram() {
               {UNITS.map((u) => <option key={u.id} value={u.id}>{u.name}</option>)}
             </select>
           </label>
+          <label className="row"><input type="checkbox" checked={secondHalf} onChange={(e) => setSecondHalf(e.target.checked)} /> <strong>2nd half only</strong> (the final's multiple choice and short answer come only from these)</label>
           <fieldset>
             <legend>Which terms</legend>
             <label className="row"><input type="radio" name="cram-which" checked={which === 'not-mastered'} onChange={() => setWhich('not-mastered')} /> Everything not mastered yet</label>

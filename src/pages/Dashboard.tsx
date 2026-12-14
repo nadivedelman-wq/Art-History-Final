@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom';
+import { Markdown } from '../components/Markdown';
+import finalPriorities from '../content/guides/final-priorities.md?raw';
 import { PRIOR_WEAK_TOPICS, TERMS, TERM_BY_ID, termName } from '../content/terms';
 import { reviewQueue } from '../lib/scheduler';
 import { heatStatus, overall, topConfusions, unitStats } from '../lib/stats';
@@ -17,6 +19,11 @@ export default function Dashboard() {
   return (
     <div>
       <h1>Study Dashboard</h1>
+      <details className="card prose" open style={{ marginBottom: '1rem' }}>
+        <summary><strong>Final exam priorities</strong> (from your professor's exam guide)</summary>
+        <Markdown source={finalPriorities} />
+        <div className="row"><Link className="btn primary" to="/cram">Cram 2nd-half terms</Link><Link className="btn" to="/essays">Essay Workshop</Link><Link className="btn" to="/iconography">Iconography Lab</Link></div>
+      </details>
       <p className="muted">ARTH 110 · Ancient Art History final exam. Everything here is computed from your real answers in this browser.</p>
 
       <div className="grid grid-4" style={{ marginBottom: '1rem' }}>
