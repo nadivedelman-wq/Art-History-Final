@@ -9,7 +9,7 @@ import { loadPendingCheck, savePendingCheck, scheduleCheck, type PendingCheck } 
 import cramPlan from '../content/guides/cram-plan.md?raw';
 import { heatStatus } from '../lib/stats';
 import { recordAttempt, startSession, useStore } from '../lib/store';
-import { redactTerm } from '../lib/text';
+import { redactTerm, shuffle } from '../lib/text';
 import type { UnitId } from '../types';
 
 /**
@@ -30,12 +30,18 @@ export default function Cram() {
   // the final's multiple choice and short answer come only from 2nd-half units
   const [secondHalf, setSecondHalf] = useState(true);
   const [dir, setDir] = useState<Dir>('def-term');
+  const [spotOn, setSpotOn] = useState(true);
+  const spotIds = useRef<Set<string>>(new Set());
+  const spotN = useRef(0);
+  const spotAll = useRef<Set<string>>(new Set());
   const [batches, setBatches] = useState<string[][] | null>(null);
   const [b, setB] = useState(0);
   const [queue, setQueue] = useState<string[]>([]);
   const [streak, setStreak] = useState<Record<string, number>>({});
   const [shown, setShown] = useState(false);
   const [learned, setLearned] = useState(0);
+  const [spotKept, setSpotKept] = useState(0);
+  const [spotSlipped, setSpotSlipped] = useState<string[]>([]);
   const firstDone = useRef<Set<string>>(new Set());
   const [learnedIds, setLearnedIds] = useState<string[]>([]);
   const [scheduled, setScheduled] = useState<Set<string>>(new Set());
@@ -54,14 +60,29 @@ export default function Cram() {
 
   const pool = useMemo(() => TERMS.filter((t) => (!unit || t.units.includes(unit)) && (!secondHalf || t.units.some((u) => UNIT_BY_ID[u].scope === 'new')) && (which === 'all' || heatStatus(s, t.id) !== 'mastered')), [s, unit, which, secondHalf]);
 
+  const masteredPool = useMemo(() => TERMS.filter((t) => (!unit || t.units.includes(unit)) && (!secondHalf || t.units.some((u) => UNIT_BY_ID[u].scope === 'new')) && heatStatus(s, t.id) === 'mastered'), [s, unit, secondHalf]);
+  const spotting = spotOn && which === 'not-mastered' && masteredPool.length > 0;
+
   const start = () => {
     // keep the glossary order so related terms land in the same batch
     const ids = pool.map((t) => t.id);
     const out: string[][] = [];
     for (let k = 0; k < ids.length; k += BATCH) out.push(ids.slice(k, k + BATCH));
+    // spot checks: slip one random mastered term into each batch, at a random spot
+    const spots = spotting ? shuffle(masteredPool.map((t) => t.id)) : [];
+    if (spotting && !out.length) out.push([]);
+    spotIds.current = new Set();
+    out.forEach((batch, k) => {
+      const sp = spots[k];
+      if (!sp) return;
+      spotIds.current.add(sp);
+      batch.splice(Math.floor(Math.random() * (batch.length + 1)), 0, sp);
+    });
+    spotN.current = spotIds.current.size;
+    spotAll.current = new Set(spotIds.current);
     session.current = startSession('cram');
     firstDone.current = new Set();
-    setBatches(out); setB(0); setQueue(out[0] ?? []); setStreak({}); setShown(false); setLearned(0); setLearnedIds([]); setScheduled(new Set());
+    setBatches(out); setB(0); setQueue(out[0] ?? []); setStreak({}); setShown(false); setLearned(0); setLearnedIds([]); setScheduled(new Set()); setSpotKept(0); setSpotSlipped([]);
   };
 
   const id = queue[0];
@@ -77,9 +98,15 @@ export default function Cram() {
         mistake: { prompt: redactTerm(t.definition, t), yourAnswer: '(cram: not yet)', correctAnswer: t.term, explanation: t.visualCue },
       });
     }
+    const rest = queue.slice(1);
+    if (spotIds.current.has(t.id)) {
+      // a spot check of a mastered term: right = still solid, leave; wrong = drill it like any other term
+      spotIds.current.delete(t.id);
+      if (got) { setSpotKept((k) => k + 1); setQueue(rest); setShown(false); return; }
+      setSpotSlipped((x) => [...x, t.id]);
+    }
     const n = got ? (streak[t.id] ?? 0) + 1 : 0;
     setStreak((x) => ({ ...x, [t.id]: n }));
-    const rest = queue.slice(1);
     if (got && n >= 2) { setQueue(rest); setLearned((l) => l + 1); setLearnedIds((x) => (x.includes(t.id) ? x : [...x, t.id])); }
     else { const at = Math.min(got ? 4 : 2, rest.length); setQueue([...rest.slice(0, at), t.id, ...rest.slice(at)]); }
     setShown(false);
@@ -117,12 +144,13 @@ export default function Cram() {
             <label className="row"><input type="radio" name="cram-which" checked={which === 'not-mastered'} onChange={() => setWhich('not-mastered')} /> Everything not mastered yet</label>
             <label className="row"><input type="radio" name="cram-which" checked={which === 'all'} onChange={() => setWhich('all')} /> All terms</label>
           </fieldset>
+          {which === 'not-mastered' && masteredPool.length > 0 && <label className="row"><input type="checkbox" checked={spotOn} onChange={(e) => setSpotOn(e.target.checked)} /> 🔁 Slip a random <strong>mastered</strong> term into each batch as a spot check ({masteredPool.length} mastered here)</label>}
           <fieldset>
             <legend>Card front</legend>
             <label className="row"><input type="radio" name="cram-dir" checked={dir === 'def-term'} onChange={() => setDir('def-term')} /> Definition → name the term</label>
             <label className="row"><input type="radio" name="cram-dir" checked={dir === 'term-def'} onChange={() => setDir('term-def')} /> Term → explain what it means</label>
           </fieldset>
-          <div><button type="button" className="primary" onClick={start} disabled={!pool.length}>Start cramming {pool.length} terms ({Math.ceil(pool.length / BATCH)} batches of {BATCH})</button></div>
+          <div><button type="button" className="primary" onClick={start} disabled={!pool.length && !spotting}>{pool.length ? `Start cramming ${pool.length} terms (${Math.ceil(pool.length / BATCH)} batches of ${BATCH})` : 'Spot-check a mastered term'}</button></div>
           {!pool.length && <p className="muted" style={{ margin: 0 }}>Nothing left here: every term in this choice is mastered.</p>}
         </div>
         <section className="card prose" style={{ marginTop: '1rem' }}>
@@ -132,7 +160,7 @@ export default function Cram() {
     );
   }
 
-  const total = batches.reduce((a, x) => a + x.length, 0);
+  const total = batches.reduce((a, x) => a + x.length, 0) - spotN.current;
 
   if (!t) {
     const last = b + 1 >= batches.length;
@@ -142,7 +170,8 @@ export default function Cram() {
         {banner}
         <div className="card stack">
           <p style={{ margin: 0 }}><strong>{learned}</strong> of {total} terms drilled to two-in-a-row.</p>
-          <p className="muted" style={{ margin: 0 }}>Just learned: {batches[b].map((x) => termName(x)).join(', ')}.</p>
+          <p className="muted" style={{ margin: 0 }}>Just learned: {batches[b].filter((x) => !spotAll.current.has(x) || spotSlipped.includes(x)).map((x) => termName(x)).join(', ')}.</p>
+          {(spotKept > 0 || spotSlipped.length > 0) && <p style={{ margin: 0 }}>🔁 Spot checks: {spotKept} mastered term{spotKept === 1 ? '' : 's'} still solid{spotSlipped.length ? `; slipped (back to in progress): ${spotSlipped.map(termName).join(', ')}` : ''}.</p>}
           {last
             ? <p style={{ margin: 0 }}>Now rest, then come back in a few hours and run a <Link to="/mastery-check">Mastery Check</Link> to lock these in. Recalling after a break is what makes memory last.</p>
             : <p className="muted" style={{ margin: 0 }}>Tip: every 2–3 batches, take a 5-minute break, then do a quick <Link to="/mastery-check">Mastery Check</Link> on what you just learned.</p>}
@@ -165,6 +194,7 @@ export default function Cram() {
       </div>
       {banner}
       <div className="card stack" style={{ textAlign: 'center' }}>
+        {spotIds.current.has(t.id) && <p className="chip good" style={{ margin: '0 auto' }}>🔁 Spot check: you mastered this one. Still know it?</p>}
         {dir === 'def-term'
           ? <p style={{ fontSize: '1.15rem', margin: 0 }}>{redactTerm(t.definition, t)}</p>
           : <p style={{ fontFamily: 'var(--font-serif)', fontSize: '1.9rem', margin: 0 }}>{t.term}</p>}

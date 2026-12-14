@@ -56,6 +56,10 @@ A term is **mastered** only after all of these:
 
 Or prove it directly: in the **Mastery Check** page, a term in progress is marked mastered when you answer two questions on it right on the first try (type the term from its definition, then pick its definition from four choices). A later wrong answer sends it back to in progress.
 
+You can also mark terms you already know as mastered yourself (Mastery Check → “Already know some terms?”). Mastered terms come back as random spot checks in Cram Mode and the Mastery Check; a miss sends them back to in progress.
+
+Progress is saved in your browser for the address you open (the local site always runs at http://localhost:5173). Updating with `git pull` does not erase it. To move progress between the local site and the hosted link, use Settings → Copy backup / Restore.
+
 Terms you have never attempted are always shown as *not attempted*.
 
 Scheduling works like this:

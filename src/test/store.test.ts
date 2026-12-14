@@ -134,3 +134,18 @@ describe('practically-correct override', () => {
     expect(JSON.stringify(getState().terms.ashlar)).toBe(before);
   });
 });
+
+describe('manual mastery', () => {
+  it('marks unattempted terms mastered and drops them on a later miss', async () => {
+    const { markMasteredManually, unmarkMastered } = await import('../lib/store');
+    resetProgress(false);
+    markMasteredManually(['apse']);
+    expect(masteryOf(getState().terms.apse)).toBe('mastered');
+    recordAttempt({ itemId: 'x', kind: 'flashcard', format: 'flashcard', termIds: ['apse'], units: [], correct: false, answer: '', sessionId: 's' });
+    expect(masteryOf(getState().terms.apse)).toBe('learning');
+    markMasteredManually(['apse'], Date.now() + 1000);
+    expect(masteryOf(getState().terms.apse, Date.now() + 2000)).toBe('mastered');
+    unmarkMastered(['apse']);
+    expect(masteryOf(getState().terms.apse)).not.toBe('mastered');
+  });
+});

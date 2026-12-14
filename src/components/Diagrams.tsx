@@ -268,6 +268,80 @@ function Textile() {
   );
 }
 
+
+function Dating() {
+  const ticks = [-500, -250, 0, 250, 500];
+  const x = (y: number) => 300 + y * 0.5;
+  return (
+    <Svg title="Year labels: BC/AD and BCE/CE count the same years" desc="A timeline with year 1 at the center. Years to the left count backward and are labeled BC or BCE; years to the right count forward and are labeled AD or CE. There is no year zero. Example: 27 BCE (Augustus) sits just left of center, c. 125 CE (Pantheon) to the right." vb="0 0 600 220">
+      <line x1={40} y1={110} x2={560} y2={110} className="stroke" strokeWidth={3} />
+      {ticks.map((t) => (
+        <g key={t}>
+          <line x1={x(t)} y1={102} x2={x(t)} y2={118} className="stroke" strokeWidth={2} />
+          <T x={x(t)} y={138} anchor="middle">{t === 0 ? '1' : Math.abs(t)}</T>
+        </g>
+      ))}
+      <T x={170} y={40} anchor="middle" bold>← BC = BCE</T>
+      <T x={170} y={60} anchor="middle">counts backward (bigger = older)</T>
+      <T x={430} y={40} anchor="middle" bold>AD = CE →</T>
+      <T x={430} y={60} anchor="middle">counts forward</T>
+      <T x={300} y={90} anchor="middle">no year 0</T>
+      <circle cx={x(-27)} cy={110} r={6} className="fill-c" />
+      <T x={x(-27) - 8} y={170} anchor="end">27 BCE: Augustus</T>
+      <circle cx={x(125)} cy={110} r={6} className="fill-c" />
+      <T x={x(125) + 8} y={170}>c. 125 CE: Pantheon</T>
+      <T x={300} y={205} anchor="middle">BCE/CE is the neutral label for exactly the same numbers as BC/AD</T>
+    </Svg>
+  );
+}
+
+function Radiocarbon() {
+  const pts = Array.from({ length: 41 }, (_, i) => {
+    const yrs = i * 500;
+    return `${i ? 'L' : 'M'}${60 + yrs * 0.022} ${40 + 150 * (1 - Math.pow(0.5, yrs / 5730))}`;
+  }).join(' ');
+  return (
+    <Svg title="Radiocarbon dating: carbon-14 halves about every 5,730 years" desc="A curve of remaining carbon-14 in once-living material after death: 100 percent at death, 50 percent after about 5,730 years, 25 percent after about 11,460 years. Measuring what remains estimates the age. Works only on organic material such as wood, bone, charcoal and textile, not on stone or metal." vb="0 0 600 260">
+      <line x1={60} y1={40} x2={60} y2={190} className="stroke" />
+      <line x1={60} y1={190} x2={520} y2={190} className="stroke" />
+      <path d={pts} className="stroke" stroke="var(--accent)" strokeWidth={3} fill="none" />
+      <T x={52} y={44} anchor="end">100%</T>
+      <T x={52} y={119} anchor="end">50%</T>
+      <T x={52} y={156} anchor="end">25%</T>
+      <line x1={60 + 5730 * 0.022} y1={115} x2={60 + 5730 * 0.022} y2={190} className="leader" />
+      <line x1={60 + 11460 * 0.022} y1={152} x2={60 + 11460 * 0.022} y2={190} className="leader" />
+      <T x={60 + 5730 * 0.022} y={206} anchor="middle">5,730 yrs</T>
+      <T x={60 + 11460 * 0.022} y={206} anchor="middle">11,460 yrs</T>
+      <T x={300} y={26} anchor="middle" bold>Carbon-14 left after the organism dies</T>
+      <T x={300} y={235} anchor="middle">Organic only: wood, bone, charcoal, textile, parchment (not stone or metal)</T>
+    </Svg>
+  );
+}
+
+function Provenance() {
+  const steps = ['Made', 'Owner 1', 'Owner 2', 'Dealer', 'Museum'];
+  return (
+    <Svg title="Provenience vs. provenance" desc="Top: provenience is the exact findspot of an object in an excavation, shown as a grid square with depth layers and a marked object. Bottom: provenance is the chain of ownership after creation or discovery, shown as linked boxes from made, through owners and a dealer, to a museum; a gap in the chain is a warning sign of looting." vb="0 0 620 270">
+      <T x={20} y={22} bold>Provenience = WHERE it was found (archaeology)</T>
+      {[0, 1, 2, 3].map((i) => <rect key={i} x={20 + i * 50} y={34} width={50} height={50} className="fill-b" />)}
+      <rect x={70} y={34} width={50} height={50} className="fill-a" />
+      <circle cx={95} cy={59} r={6} className="fill-c" />
+      <T x={230} y={52}>grid square B2, layer 3, depth 1.4 m</T>
+      <T x={230} y={72}>(findspot + context, recorded during excavation)</T>
+      <T x={20} y={130} bold>Provenance = WHO has owned it since (history of ownership)</T>
+      {steps.map((st, i) => (
+        <g key={st}>
+          <rect x={20 + i * 120} y={146} width={96} height={40} rx={6} className={i === 3 ? 'fill-c' : 'fill-a'} />
+          <T x={68 + i * 120} y={171} anchor="middle">{st}</T>
+          {i < steps.length - 1 && <line x1={116 + i * 120} y1={166} x2={140 + i * 120} y2={166} className="stroke" strokeWidth={2} />}
+        </g>
+      ))}
+      <T x={20} y={220}>Gaps or missing records in the chain can signal looting or forgery.</T>
+      <T x={20} y={242}>Memory trick: provenIENCE = sciENCE in the ground; provenANCE = the object's ANCEstry of owners.</T>
+    </Svg>
+  );
+}
+
 export const DIAGRAMS: Record<string, () => ReactNode> = {
   masonry: Masonry,
   relief: Relief,
@@ -278,6 +352,9 @@ export const DIAGRAMS: Record<string, () => ReactNode> = {
   'dome-transitions': DomeTransitions,
   mosque: Mosque,
   textile: Textile,
+  dating: Dating,
+  radiocarbon: Radiocarbon,
+  provenance: Provenance,
 };
 
 export function Diagram({ id }: { id: string }) {

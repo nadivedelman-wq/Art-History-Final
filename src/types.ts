@@ -288,6 +288,8 @@ export interface TermProgress {
   recentErrors: number[]; // timestamps
   /** When the term last passed a Mastery Check (both questions right on the first try). */
   checkPassedAt?: number;
+  /** When you marked the term mastered yourself (it still drops back after a later wrong answer). */
+  manualMasteredAt?: number;
 }
 
 export interface MistakeEntry {

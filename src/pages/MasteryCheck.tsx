@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { TERMS, TERM_BY_ID } from '../content/terms';
 import { presentMcq, reverseQuestion } from '../lib/mcqGen';
 import { heatStatus } from '../lib/stats';
-import { getState, markCheckPassed, overrideAttempt, recordAttempt, startSession, useStore } from '../lib/store';
+import { getState, markCheckPassed, markMasteredManually, overrideAttempt, recordAttempt, startSession, unmarkMastered, useStore } from '../lib/store';
 import { redactTerm, shuffle } from '../lib/text';
 import type { Mcq } from '../types';
 import { OverrideButton } from '../components/OverrideButton';
@@ -46,9 +46,51 @@ function TypedQuestion({ termId, onAnswered, onOverride }: { termId: string; onA
   );
 }
 
+/** Lets you mark terms you already know as mastered (or undo that). */
+function ManualMastery() {
+  const s = useStore((x) => x);
+  const [q, setQ] = useState('');
+  const [sel, setSel] = useState<Set<string>>(new Set());
+  const [done, setDone] = useState('');
+  const notMastered = TERMS.filter((t) => heatStatus(s, t.id) !== 'mastered');
+  const manual = TERMS.filter((t) => s.terms[t.id]?.manualMasteredAt !== undefined && heatStatus(s, t.id) === 'mastered');
+  const shown = notMastered.filter((t) => !q.trim() || t.term.toLowerCase().includes(q.trim().toLowerCase()));
+  const toggle = (id: string) => { const n = new Set(sel); if (n.has(id)) n.delete(id); else n.add(id); setSel(n); };
+  return (
+    <details className="card" style={{ marginTop: '1rem' }}>
+      <summary><strong>Already know some terms? Mark them mastered yourself</strong></summary>
+      <div className="stack" style={{ marginTop: '0.75rem' }}>
+        <p className="muted" style={{ margin: 0 }}>Tick terms you know cold. They count as mastered right away, still show up in random spot checks, and drop back to in progress if you miss one later.</p>
+        <label>Find a term <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="e.g. apse" /></label>
+        <div className="row">
+          <button type="button" className="link" onClick={() => setSel(new Set([...sel, ...shown.map((t) => t.id)]))}>Select all shown</button>
+          <button type="button" className="link" onClick={() => setSel(new Set())}>Clear</button>
+        </div>
+        <div className="grid grid-3" style={{ maxHeight: 320, overflowY: 'auto' }}>
+          {shown.map((t) => (
+            <label key={t.id} className="row"><input type="checkbox" checked={sel.has(t.id)} onChange={() => toggle(t.id)} /> {t.term}</label>
+          ))}
+        </div>
+        <div className="row">
+          <button type="button" className="primary" disabled={!sel.size} onClick={() => { markMasteredManually([...sel]); setDone(`Marked ${sel.size} term${sel.size === 1 ? '' : 's'} mastered.`); setSel(new Set()); }}>Mark {sel.size} as mastered</button>
+          {done && <span role="status" className="muted">{done}</span>}
+        </div>
+        {manual.length > 0 && (
+          <p className="muted" style={{ margin: 0 }}>Marked by you: {manual.map((t, k) => (
+            <span key={t.id}>{k ? ', ' : ''}{t.term} <button type="button" className="link" aria-label={`Undo ${t.term}`} onClick={() => unmarkMastered([t.id])}>undo</button></span>
+          ))}</p>
+        )}
+      </div>
+    </details>
+  );
+}
+
 export default function MasteryCheck() {
   const s = useStore((x) => x);
   const inProgress = useMemo(() => TERMS.filter((t) => { const h = heatStatus(s, t.id); return h === 'learning' || h === 'missed'; }), [s]);
+  const mastered = useMemo(() => TERMS.filter((t) => heatStatus(s, t.id) === 'mastered'), [s]);
+  const [spotOn, setSpotOn] = useState(true);
+  const spotIds = useRef<Set<string>>(new Set());
   const [picked, setPicked] = useState<Set<string> | null>(null);
   const [qs, setQs] = useState<Q[] | null>(null);
   const [i, setI] = useState(0);
@@ -67,8 +109,13 @@ export default function MasteryCheck() {
   // arriving from Cram Mode's 3-minute timer: start right away on exactly those terms
   useEffect(() => { if (fromCram?.length) start(fromCram); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const start = (only?: string[]) => {
-    const ids = only ?? inProgress.map((t) => t.id).filter((id) => selected.has(id));
+  const start = (only?: string[], spotCount?: number) => {
+    const base = only ?? inProgress.map((t) => t.id).filter((id) => selected.has(id));
+    // mix in a few random mastered terms to double-check they stuck
+    const n = spotCount ?? (spotOn ? Math.min(5, Math.max(1, Math.ceil(base.length * 0.25))) : 0);
+    const spots = shuffle(mastered.map((t) => t.id).filter((id) => !base.includes(id))).slice(0, n);
+    spotIds.current = new Set(spots);
+    const ids = [...base, ...spots];
     session.current = startSession('mastery-check');
     outcomeRef.current = {};
     setQs(buildQuestions(ids)); setI(0); setAnswered(false); setOutcome({}); setPassed(null);
@@ -98,6 +145,9 @@ export default function MasteryCheck() {
 
   if (qs && passed) {
     const ids = [...new Set(qs.map((q) => q.termId))];
+    const spots = ids.filter((id) => spotIds.current.has(id));
+    const spotKept = spots.filter((id) => passed.includes(id));
+    const spotSlipped = spots.filter((id) => !passed.includes(id));
     const failed = ids.filter((id) => !passed.includes(id));
     return (
       <div className="stack">
@@ -106,6 +156,12 @@ export default function MasteryCheck() {
           <p className="stat">{passed.length}/{ids.length}</p>
           <p className="muted">terms proven mastered (both questions right on the first try)</p>
         </div>
+        {spots.length > 0 && (
+          <div className="card"><h2 style={{ marginTop: 0 }}>🔁 Spot checks of mastered terms</h2>
+            {spotKept.length > 0 && <p style={{ margin: 0 }}>Still solid: <span className="chips">{spotKept.map((id) => <span key={id} className="chip good">{TERM_BY_ID[id].term}</span>)}</span></p>}
+            {spotSlipped.length > 0 && <p style={{ marginBottom: 0 }}>Slipped, back to in progress: <span className="chips">{spotSlipped.map((id) => <span key={id} className="chip bad">{TERM_BY_ID[id].term}</span>)}</span></p>}
+          </div>
+        )}
         {passed.length > 0 && (
           <div className="card"><h2 style={{ marginTop: 0 }}>Now mastered</h2>
             <div className="chips">{passed.map((id) => <span key={id} className="chip good">{TERM_BY_ID[id].term}</span>)}</div>
@@ -135,6 +191,7 @@ export default function MasteryCheck() {
           <span className="muted">Question {i + 1} of {qs.length}</span>
         </div>
         <div className="card">
+          {spotIds.current.has(q.termId) && <p className="chip good" style={{ marginTop: 0 }}>🔁 Spot check: you mastered this one. Still know it?</p>}
           {q.kind === 'typed'
             ? <TypedQuestion key={`t-${q.termId}`} termId={q.termId} onAnswered={(c, text) => answer(q, c, text)} onOverride={() => {
                 overrideAttempt(lastAttempt.current);
@@ -175,9 +232,18 @@ export default function MasteryCheck() {
               );
             })}
           </div>
-          <div><button type="button" className="primary" onClick={() => start()} disabled={count === 0}>Quiz me on {count} term{count === 1 ? '' : 's'} ({count * 2} questions)</button></div>
+          {mastered.length > 0 && <label className="row"><input type="checkbox" checked={spotOn} onChange={(e) => setSpotOn(e.target.checked)} /> Also spot-check a few random <strong>mastered</strong> terms (a miss sends them back to in progress)</label>}
+          <div><button type="button" className="primary" onClick={() => start()} disabled={count === 0}>Quiz me on {count} term{count === 1 ? '' : 's'} ({count * 2} questions{spotOn && mastered.length ? ' + spot checks' : ''})</button></div>
         </div>
       )}
+      {mastered.length > 0 && (
+        <div className="card stack" style={{ marginTop: '1rem' }}>
+          <h2 style={{ margin: 0 }}>🔁 Double-check mastered terms</h2>
+          <p className="muted" style={{ margin: 0 }}>You have {mastered.length} mastered term{mastered.length === 1 ? '' : 's'}. Quiz yourself on a random handful to make sure they stuck.</p>
+          <div><button type="button" onClick={() => start([], Math.min(8, mastered.length))}>Spot-check {Math.min(8, mastered.length)} random mastered terms</button></div>
+        </div>
+      )}
+      <ManualMastery />
     </div>
   );
 }

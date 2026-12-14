@@ -949,5 +949,33 @@
     "license": "Public domain",
     "width": 1280,
     "height": 1524
+  },
+  "republican-portrait": {
+    "src": "/images/republican-portrait.jpg",
+    "commonsTitle": "File:Patrizio Torlonia.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Patrizio_Torlonia.jpg",
+    "author": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "width": 1280,
+    "height": 1783
+  },
+  "andean-kero": {
+    "src": "/images/andean-kero.jpg",
+    "commonsTitle": "File:Quechua. Kero Cup, late 17th-18th century.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Quechua._Kero_Cup,_late_17th-18th_century.jpg",
+    "author": "Quechua, Peru",
+    "license": "No restrictions",
+    "width": 1280,
+    "height": 1663
+  },
+  "t-earflare": {
+    "src": "/images/t-earflare.jpg",
+    "commonsTitle": "File:Ear Ornament, Winged Runner MET DP-10734-01.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ear_Ornament,_Winged_Runner_MET_DP-10734-01.jpg",
+    "author": "Unknown (see source page)",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "width": 960,
+    "height": 712
   }
 }

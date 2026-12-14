@@ -171,10 +171,13 @@ export type Mastery = 'unknown' | 'learning' | 'mastered';
  * OR, as a direct route: the term passed a Mastery Check (typed recall AND a
  * multiple-choice question, both right on the first try) and every answer since
  * has been correct. A later wrong answer takes the term back to LEARNING.
+ * You can also mark a term mastered yourself (manualMasteredAt); a later wrong
+ * answer takes it back to LEARNING the same way.
  * UNKNOWN = never attempted. Everything else = LEARNING.
  * Unattempted material is never shown as mastered.
  */
 export function masteryOf(tp: TermProgress | undefined, now = Date.now()): Mastery {
+  if (tp?.manualMasteredAt !== undefined && (tp.attempts === 0 || tp.lastResult === 'correct') && !tp.recentErrors.some((t) => t >= tp.manualMasteredAt!)) return 'mastered';
   if (!tp || tp.attempts === 0) return 'unknown';
   const sessionsOk = tp.correctSessions.length >= 3;
   const first = tp.correctTimes[0];
@@ -190,6 +193,27 @@ export function markCheckPassed(termIds: string[], now = Date.now()) {
   setState((s) => {
     const terms = { ...s.terms };
     for (const id of termIds) if (terms[id]) terms[id] = { ...terms[id], checkPassedAt: now };
+    return { ...s, terms };
+  });
+}
+
+/** Marks terms mastered by your own call (for terms you already know). */
+export function markMasteredManually(termIds: string[], now = Date.now()) {
+  setState((s) => {
+    const terms = { ...s.terms };
+    for (const id of termIds) {
+      const tp = terms[id] ?? newTermProgress(now);
+      terms[id] = { ...tp, manualMasteredAt: now, lastResult: tp.attempts === 0 ? 'correct' : tp.lastResult === 'incorrect' ? 'correct' : tp.lastResult };
+    }
+    return { ...s, terms };
+  });
+}
+
+/** Undoes a manual mark. */
+export function unmarkMastered(termIds: string[]) {
+  setState((s) => {
+    const terms = { ...s.terms };
+    for (const id of termIds) if (terms[id]) { const { manualMasteredAt: _m, ...rest } = terms[id]; void _m; terms[id] = rest; }
     return { ...s, terms };
   });
 }
