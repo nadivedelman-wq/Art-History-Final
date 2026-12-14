@@ -12,6 +12,7 @@ export const NAV: { to: string; label: string; icon: string }[] = [
   { to: '/quiz', label: 'Multiple Choice', icon: '☑' },
   { to: '/word-bank', label: 'Word Bank', icon: '▭' },
   { to: '/short-answer', label: 'Short Answer', icon: '✎' },
+  { to: '/key-artworks', label: 'Key Artworks', icon: '◆' },
   { to: '/library', label: 'Artwork Library', icon: '🏛' },
   { to: '/iconography', label: 'Iconography Lab', icon: '🔍' },
   { to: '/essays', label: 'Essay Workshop', icon: '📝' },

@@ -247,3 +247,7 @@ details > summary { cursor: pointer; font-weight: 600; padding: 0.3rem 0; }
 /* Cram Mode: 3-minute mastery check countdown */
 .countdown { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
 .countdown-time { font-variant-numeric: tabular-nums; font-size: 1.6rem; font-weight: 700; }
+
+/* Key Artworks */
+.key-art { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 1rem; align-items: start; }
+@media (max-width: 600px) { .key-art { grid-template-columns: minmax(0, 1fr); } }

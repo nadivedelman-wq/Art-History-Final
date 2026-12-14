@@ -6,6 +6,7 @@ import EssayWorkshop from './pages/EssayWorkshop';
 import Flashcards from './pages/Flashcards';
 import MasteryCheck from './pages/MasteryCheck';
 import Cram from './pages/Cram';
+import KeyArtworks from './pages/KeyArtworks';
 import IconographyLab from './pages/IconographyLab';
 import Library from './pages/Library';
 import Mistakes from './pages/Mistakes';
@@ -23,6 +24,7 @@ export default function App() {
         <Route path="/" element={<Dashboard />} />
         <Route path="/vocabulary" element={<Vocabulary />} />
         <Route path="/flashcards" element={<Flashcards />} />
+        <Route path="/key-artworks" element={<KeyArtworks />} />
         <Route path="/cram" element={<Cram />} />
         <Route path="/mastery-check" element={<MasteryCheck />} />
         <Route path="/quiz" element={<MultipleChoice />} />
