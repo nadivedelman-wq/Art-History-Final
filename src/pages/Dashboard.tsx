@@ -22,6 +22,7 @@ export default function Dashboard() {
       <details className="card prose" open style={{ marginBottom: '1rem' }}>
         <summary><strong>Final exam priorities</strong> (from your professor's exam guide)</summary>
         <Markdown source={finalPriorities} />
+        <div className="row"><Link className="btn primary" to="/cram?focus=church">⭐ Cram: parts of a church</Link><Link className="btn primary" to="/cram?focus=perspective">⭐ Cram: types of perspective</Link><Link className="btn" to="/vocabulary?tab=compare">Church plan &amp; perspective diagrams</Link></div>
         <div className="row"><Link className="btn primary" to="/cram">Cram 2nd-half terms</Link><Link className="btn primary" to="/key-artworks">Key Artworks for the essay</Link><Link className="btn" to="/essays">Essay Workshop</Link><Link className="btn" to="/iconography">Iconography Lab</Link></div>
       </details>
       <p className="muted">ARTH 110 · Ancient Art History final exam. Everything here is computed from your real answers in this browser.</p>

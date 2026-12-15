@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { TERMS, TERM_BY_ID, termName } from '../content/terms';
 import { UNITS, UNIT_BY_ID } from '../content/units';
+import { EXAM_TOPICS, topicTermIds, type ExamTopicId } from '../content/examTopics';
 import { TermPicture } from '../components/TermPicture';
 import { Markdown } from '../components/Markdown';
 import { CheckCountdown } from '../components/CheckCountdown';
@@ -26,6 +27,8 @@ type Dir = 'def-term' | 'term-def';
 export default function Cram() {
   const s = useStore((x) => x);
   const [unit, setUnit] = useState<UnitId | ''>('');
+  const [params] = useSearchParams();
+  const [topic, setTopic] = useState<ExamTopicId | ''>(() => { const f = params.get('focus'); return f && f in EXAM_TOPICS ? (f as ExamTopicId) : ''; });
   const [which, setWhich] = useState<'not-mastered' | 'all'>('not-mastered');
   // the final's multiple choice and short answer come only from 2nd-half units
   const [secondHalf, setSecondHalf] = useState(true);
@@ -58,9 +61,14 @@ export default function Cram() {
   );
   const session = useRef('');
 
-  const pool = useMemo(() => TERMS.filter((t) => (!unit || t.units.includes(unit)) && (!secondHalf || t.units.some((u) => UNIT_BY_ID[u].scope === 'new')) && (which === 'all' || heatStatus(s, t.id) !== 'mastered')), [s, unit, which, secondHalf]);
+  // a focus topic overrides the unit and 2nd-half filters
+  const inScope = useMemo(() => {
+    if (topic) { const ids: string[] = topicTermIds(topic); return (t: (typeof TERMS)[number]) => ids.includes(t.id); }
+    return (t: (typeof TERMS)[number]) => (!unit || t.units.includes(unit)) && (!secondHalf || t.units.some((u) => UNIT_BY_ID[u].scope === 'new'));
+  }, [topic, unit, secondHalf]);
+  const pool = useMemo(() => TERMS.filter((t) => inScope(t) && (which === 'all' || heatStatus(s, t.id) !== 'mastered')), [s, inScope, which]);
 
-  const masteredPool = useMemo(() => TERMS.filter((t) => (!unit || t.units.includes(unit)) && (!secondHalf || t.units.some((u) => UNIT_BY_ID[u].scope === 'new')) && heatStatus(s, t.id) === 'mastered'), [s, unit, secondHalf]);
+  const masteredPool = useMemo(() => TERMS.filter((t) => inScope(t) && heatStatus(s, t.id) === 'mastered'), [s, inScope]);
   const spotting = spotOn && which === 'not-mastered' && masteredPool.length > 0;
 
   const start = () => {
@@ -132,6 +140,13 @@ export default function Cram() {
         {banner}
         <p>The fastest way through the terms: <strong>{BATCH} terms at a time</strong>. Say the answer in your head (or out loud), flip, and be honest. A missed term comes right back two cards later, and a term leaves the batch only when you get it right <strong>twice in a row</strong>. Each card shows the picture and the “look for” clue, which make terms stick faster than definitions alone.</p>
         <div className="card stack">
+          <label>Focus{' '}
+            <select value={topic} onChange={(e) => setTopic(e.target.value as ExamTopicId | '')}>
+              <option value="">By unit (below)</option>
+              {(Object.keys(EXAM_TOPICS) as ExamTopicId[]).map((k) => <option key={k} value={k}>{EXAM_TOPICS[k].name}</option>)}
+            </select>
+          </label>
+          {!topic && <>
           <label>Unit{' '}
             <select value={unit} onChange={(e) => setUnit(e.target.value as UnitId | '')}>
               <option value="">All units</option>
@@ -139,6 +154,7 @@ export default function Cram() {
             </select>
           </label>
           <label className="row"><input type="checkbox" checked={secondHalf} onChange={(e) => setSecondHalf(e.target.checked)} /> <strong>2nd half only</strong> (the final's multiple choice and short answer come only from these)</label>
+          </>}
           <fieldset>
             <legend>Which terms</legend>
             <label className="row"><input type="radio" name="cram-which" checked={which === 'not-mastered'} onChange={() => setWhich('not-mastered')} /> Everything not mastered yet</label>

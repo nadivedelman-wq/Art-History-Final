@@ -2,28 +2,29 @@
 
 **Rescheduled: Wednesday, December 16 at 2:00 pm** (confirm the room with your professor; the original exam was in UU 120). From your professor's exam guide: the final is cumulative, but **all multiple choice and short answer come from the 2nd half** of the class. In every section you get a choice, so pick the questions you can answer best.
 
-### Your plan until Wednesday 2 pm
+### Tip from a classmate who already took it
 
-**Monday (rest of today, 2–3 hours if you feel up to it)**
+"Know iconography for a few cultures, the parts of a church, the types of perspectives and a few works of art." Study these four first:
 
-1. Cram Mode, 2nd half only: about 7 batches (half the 2nd-half terms). Tap the 3-minute mastery check after each batch.
-2. Key Artworks: pick **2 themes** and **5 multi-theme artworks** (San Vitale, Hagia Sophia, Pantheon, Augustus of Prima Porta, Great Mosque of Córdoba) and read their "Learn it" details.
-3. Sleep. It locks in what you studied.
+1. **Parts of a church.** Cram Mode → Focus: "Parts of a church". Then Vocabulary → Compare → "Parts of a church" for the labeled plan. Walk it in order: atrium → narthex → nave with aisles (lit by the clerestory) → crossing of the transept → apse with the altar. Know Latin cross vs. Greek cross.
+2. **Types of perspective.** Cram Mode → Focus: "Types of perspective & space". Then Vocabulary → Compare → "Types of perspective" for the picture of all six. The key question: does the artist show what they **know** (composite view, hierarchical scale, reverse perspective) or what the eye **sees** (foreshortening, linear, atmospheric)?
+3. **Iconography for a few cultures.** Iconography Lab → "Attribute encyclopedia" tab (grouped by culture). Choose 3 or 4 cultures you know best, for example **Buddhist** (ushnisha, urna, mudras), **Christian/Byzantine** (Chi-Rho, halo, Good Shepherd, evangelist symbols, gold ground), **Jewish** (menorah, Torah ark) and **Egyptian** or **Han Chinese**. For each, know 3–4 symbols and one artwork that shows them.
+4. **A few works of art.** Key Artworks: San Vitale, Hagia Sophia, the Pantheon, Augustus of Prima Porta and the Great Mosque of Córdoba cover most themes.
 
-**Tuesday (main study day, with breaks)**
+**Tuesday (today, with breaks)**
 
-1. Morning: Mastery Check on Monday's terms (recalling after a night's sleep is what makes them stick). Then cram the remaining 2nd-half terms.
-2. Midday: write **one timed practice essay** (Essay Workshop, 30–40 min): one theme, three artworks, intro + thesis + body + conclusion. Outline your second theme.
-3. Afternoon: **Iconography Lab**, two timed analyses. Practice the four steps and the symbols (menorah, Torah ark, halo, Chi-Rho, ushnisha, urna).
-4. Evening: Mock Final in practice mode, then go through your Mistake Notebook. Early night.
+1. Morning: Mastery Check on Monday's terms. Then Cram the two Focus topics (church parts, perspective).
+2. Midday: Iconography Lab, two timed analyses on different cultures (for example a Buddha and a Byzantine mosaic).
+3. Afternoon: cram the remaining 2nd-half terms, then write **one timed practice essay** (30–40 min) with three artworks.
+4. Evening: Mock Final in practice mode, then the Mistake Notebook. Early night.
 
 **Wednesday morning (before 2 pm)**
 
-1. Mastery Check on everything still in progress (about 45 min).
+1. Mastery Check on everything still in progress (about 45 min), then one quick Cram round of each Focus topic.
 2. Re-read your two essay outlines and the five Key Artworks' essay sentences.
 3. Stop studying new material by noon. Eat, rest and arrive early.
 
-**Low on energy?** The minimum: Cram 2nd-half terms, know 5 Key Artworks for 2 themes, and sleep.
+**Low on energy?** The minimum: the two Focus topics in Cram (church parts, perspective), symbols for 3 cultures, 5 Key Artworks, and sleep.
 
 ### Priorities (in order)
 

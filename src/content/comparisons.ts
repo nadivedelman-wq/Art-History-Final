@@ -1,6 +1,34 @@
 import type { ComparisonGroup } from '../types';
 
 export const COMPARISONS: ComparisonGroup[] = [
+  { id: 'cmp-perspective', title: 'Types of perspective: how is space shown?', termIds: ['composite-view', 'hierarchical-scale', 'foreshortening', 'linear-perspective', 'atmospheric-perspective', 'birds-eye-view', 'reverse-perspective', 'shifting-perspective'],
+    keyDistinction: 'Ask: is the artist showing what they KNOW (composite, hierarchical, reverse) or what the eye SEES from one spot (foreshortening, linear, atmospheric)?',
+    rows: [
+      { termId: 'composite-view', howToTell: 'One body seen from several sides at once: profile head and legs, frontal eye and shoulders (Narmer Palette).' },
+      { termId: 'hierarchical-scale', howToTell: 'SIZE shows importance, not distance: the king is biggest (Naram-Sin, Standard of Ur).' },
+      { termId: 'foreshortening', howToTell: 'A form pointing toward or away from you looks compressed (horse seen from behind in the Alexander Mosaic).' },
+      { termId: 'linear-perspective', howToTell: 'Receding LINES converge toward a vanishing point (Roman wall painting, intuitively; Renaissance, systematically).' },
+      { termId: 'atmospheric-perspective', howToTell: 'Distance shown with COLOR: far things paler, bluer, blurrier (Villa of Livia garden; Chinese landscapes).' },
+      { termId: 'birds-eye-view', howToTell: 'Looking DOWN from high up; Japanese “blown-off roof” with parallel diagonals (Tale of Genji scroll).' },
+      { termId: 'reverse-perspective', howToTell: 'Lines SPREAD apart going back; the far side is wider (Byzantine icons: footstools, thrones).' },
+      { termId: 'shifting-perspective', howToTell: 'The VIEWPOINT moves through a long scene, section by section (Chinese and Japanese handscrolls).' },
+    ], diagramId: 'perspective' },
+  { id: 'cmp-church', title: 'Parts of a church, from the door to the altar', termIds: ['atrium', 'narthex', 'nave', 'aisle', 'clerestory', 'transept', 'crossing', 'apse', 'altar', 'latin-cross', 'greek-cross', 'ambulatory'],
+    keyDistinction: 'Walk it in order: atrium → narthex → nave (with aisles, lit by the clerestory) → crossing of the transept → apse with the altar.',
+    rows: [
+      { termId: 'atrium', howToTell: 'Open COURTYARD with colonnades in front of the church (Old St. Peter’s).' },
+      { termId: 'narthex', howToTell: 'Covered ENTRANCE PORCH across the front.' },
+      { termId: 'nave', howToTell: 'The tall central HALL where the congregation stands.' },
+      { termId: 'aisle', howToTell: 'Lower side passages flanking the nave, separated by columns.' },
+      { termId: 'clerestory', howToTell: 'Upper WINDOWS of the nave, above the aisle roofs.' },
+      { termId: 'transept', howToTell: 'The CROSS ARM that runs across the nave near the far end.' },
+      { termId: 'crossing', howToTell: 'The square where nave and transept MEET, often under a dome or tower.' },
+      { termId: 'apse', howToTell: 'Curved, vaulted END of the church, often with a mosaic (San Vitale, Santa Pudenziana).' },
+      { termId: 'altar', howToTell: 'The TABLE for the Eucharist, in or before the apse.' },
+      { termId: 'latin-cross', howToTell: 'Long nave + short arms (†): longitudinal.' },
+      { termId: 'greek-cross', howToTell: 'Four EQUAL arms (+) with a central dome: a central plan.' },
+      { termId: 'ambulatory', howToTell: 'WALKWAY around a central space or behind the apse (San Vitale).' },
+    ], diagramId: 'church' },
   { id: 'cmp-masonry', title: 'Ashlar vs. course vs. coarseware', termIds: ['ashlar', 'course', 'coarseware'],
     keyDistinction: 'Sound-alikes from different media: two are about walls, one is pottery.',
     rows: [
@@ -80,16 +108,6 @@ export const COMPARISONS: ComparisonGroup[] = [
       { termId: 'tessera', howToTell: 'ONE small piece.' },
       { termId: 'mosaic', howToTell: 'The whole IMAGE of many tesserae.' },
     ] },
-  { id: 'cmp-church', title: 'Nave / aisle / transept / apse / narthex / ambulatory', termIds: ['nave', 'aisle', 'transept', 'apse', 'narthex', 'ambulatory'],
-    keyDistinction: 'Walk in: narthex → nave (aisles at the sides) → transept crossing → apse. Ambulatory wraps around.',
-    rows: [
-      { termId: 'narthex', howToTell: 'ENTRANCE vestibule.' },
-      { termId: 'nave', howToTell: 'MAIN central hall.' },
-      { termId: 'aisle', howToTell: 'SIDE passages beside the nave.' },
-      { termId: 'transept', howToTell: 'CROSS arm.' },
-      { termId: 'apse', howToTell: 'Curved END recess (sanctuary).' },
-      { termId: 'ambulatory', howToTell: 'Walkway AROUND a central space or apse.' },
-    ], diagramId: 'basilica' },
   { id: 'cmp-dome', title: 'Dome / vault / conch / squinch / pendentive', termIds: ['dome', 'vault', 'conch', 'squinch', 'pendentive'],
     keyDistinction: 'Two coverings, one half-covering, two transitions from square to round.',
     rows: [

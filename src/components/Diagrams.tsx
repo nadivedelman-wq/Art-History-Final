@@ -342,6 +342,107 @@ function Provenance() {
   );
 }
 
+function Perspective() {
+  const panel = (i: number) => ({ x: (i % 3) * 210 + 10, y: Math.floor(i / 3) * 190 + 10 });
+  const P = ({ i, title, note, children }: { i: number; title: string; note: string; children: ReactNode }) => {
+    const { x, y } = panel(i);
+    return (
+      <g transform={`translate(${x} ${y})`}>
+        <rect x={0} y={0} width={200} height={180} rx={8} fill="none" className="stroke" />
+        <T x={100} y={20} anchor="middle" bold>{title}</T>
+        {children}
+        <T x={100} y={170} anchor="middle">{note}</T>
+      </g>
+    );
+  };
+  return (
+    <Svg title="Types of perspective and space" desc="Six panels. Composite view: a figure with profile head and legs but frontal shoulders and eye. Hierarchical scale: a large king beside small figures. Linear perspective: floor lines converging to one vanishing point on the horizon. Atmospheric perspective: mountain ridges getting paler with distance. Bird's-eye view: looking down into a roofless room drawn with parallel diagonals. Reverse perspective: a footstool whose sides spread apart toward the back." vb="0 0 640 390">
+      <P i={0} title="Composite view" note="profile head + legs, frontal torso">
+        <circle cx={100} cy={48} r={12} className="fill-a" />
+        <path d="M88 46 l-8 4 l8 2" className="stroke" />
+        <ellipse cx={95} cy={46} rx={4} ry={2.5} className="fill-c" />
+        <path d="M70 64 h60 l-12 50 h-36 z" className="fill-b" />
+        <path d="M88 114 l-16 34 M112 114 l-6 34" className="stroke" strokeWidth={4} />
+        <path d="M72 148 h-14 M106 148 h-14" className="stroke" strokeWidth={4} />
+        <T x={122} y={44}>← eye frontal</T>
+      </P>
+      <P i={1} title="Hierarchical scale" note="bigger = more important">
+        <rect x={40} y={52} width={36} height={98} rx={10} className="fill-c" />
+        <circle cx={58} cy={46} r={12} className="fill-c" />
+        {[100, 130, 160].map((cx) => <g key={cx}><circle cx={cx} cy={112} r={7} className="fill-b" /><rect x={cx - 9} y={120} width={18} height={30} rx={4} className="fill-b" /></g>)}
+        <line x1={20} y1={150} x2={185} y2={150} className="stroke" />
+      </P>
+      <P i={2} title="Linear perspective" note="lines meet at a vanishing point">
+        <line x1={10} y1={70} x2={190} y2={70} className="leader" />
+        <circle cx={100} cy={70} r={3} className="fill-c" />
+        {[-90, -45, 0, 45, 90].map((d) => <line key={d} x1={100 + d} y1={155} x2={100} y2={70} className="stroke" />)}
+        {[90, 110, 132].map((yy) => <line key={yy} x1={100 - (yy - 70) * 1.06} y1={yy} x2={100 + (yy - 70) * 1.06} y2={yy} className="stroke" />)}
+        <T x={100} y={60} anchor="middle">vanishing point</T>
+      </P>
+      <P i={3} title="Atmospheric perspective" note="far = paler, bluer, blurrier">
+        <path d="M10 85 l40 -35 l35 25 l40 -30 l65 40 v35 h-180 z" fill="var(--info-soft)" opacity={0.45} />
+        <path d="M10 110 l50 -30 l45 25 l35 -20 l50 30 v40 h-180 z" fill="var(--info)" opacity={0.45} />
+        <path d="M10 140 l60 -35 l50 30 l70 -25 v45 h-180 z" fill="var(--text)" opacity={0.75} />
+      </P>
+      <P i={4} title="Bird’s-eye view" note="looking down; roof “blown off”">
+        <path d="M40 60 h110 l-30 30 h-110 z" className="fill-a" />
+        <path d="M10 90 h110 v55 h-110 z" className="fill-b" opacity={0.6} />
+        <path d="M120 90 l30 -30 v55 l-30 30 z" className="fill-b" />
+        <line x1={40} y1={60} x2={40} y2={115} className="leader" />
+        <circle cx={70} cy={112} r={7} className="fill-c" /><circle cx={95} cy={120} r={7} className="fill-c" />
+        <T x={100} y={50} anchor="middle">diagonals stay parallel</T>
+      </P>
+      <P i={5} title="Reverse perspective" note="far side is WIDER (Byzantine)">
+        <path d="M70 140 h60 l30 -60 h-120 z" className="fill-c" />
+        <line x1={70} y1={140} x2={40} y2={80} className="stroke" strokeWidth={2} />
+        <line x1={130} y1={140} x2={160} y2={80} className="stroke" strokeWidth={2} />
+        <T x={100} y={154} anchor="middle">front (near you)</T>
+        <T x={100} y={72} anchor="middle">back (far)</T>
+      </P>
+    </Svg>
+  );
+}
+
+function Church() {
+  return (
+    <Svg title="Parts of a church: Latin-cross basilica plan vs. Greek-cross plan" desc="Left: a Latin-cross basilica plan read from the entrance at the bottom: colonnaded atrium (open courtyard), narthex (entrance porch), long nave flanked by aisles, transept (cross arm), crossing (where nave and transept meet), apse with the altar. Right: a Greek-cross plan with four equal arms and a dome over the center." vb="0 0 640 430">
+      <g>
+        <rect x={110} y={330} width={120} height={80} className="fill-d" />
+        <rect x={125} y={345} width={90} height={50} fill="var(--bg)" className="stroke" />
+        <rect x={110} y={305} width={120} height={25} className="fill-c" />
+        <rect x={110} y={140} width={120} height={165} className="fill-b" />
+        <rect x={145} y={140} width={50} height={165} className="fill-a" />
+        <rect x={40} y={95} width={260} height={45} className="fill-d" />
+        <rect x={145} y={95} width={50} height={45} className="fill-c" />
+        <path d="M145 95 a25 30 0 0 1 50 0 z" className="fill-a" />
+        <rect x={163} y={75} width={14} height={10} className="fill-c" />
+        <T x={170} y={20} anchor="middle" bold>Latin cross (basilica)</T>
+        <T x={170} y={36} anchor="middle">↑ east: apse end · entrance at bottom</T>
+        <T x={225} y={62}>apse (with altar)</T>
+        <line x1={200} y1={72} x2={222} y2={60} className="leader" />
+        <T x={60} y={88}>transept</T>
+        <T x={305} y={122}>← crossing</T>
+        <line x1={196} y1={118} x2={302} y2={118} className="leader" />
+        <T x={170} y={225} anchor="middle">nave</T>
+        <T x={127} y={225} anchor="middle">aisle</T>
+        <T x={212} y={225} anchor="middle">aisle</T>
+        <T x={240} y={322}>narthex (entrance porch)</T>
+        <T x={240} y={372}>atrium (open courtyard</T>
+        <T x={240} y={388}>with colonnades)</T>
+      </g>
+      <g transform="translate(400 70)">
+        <T x={100} y={-50} anchor="middle" bold>Greek cross</T>
+        <T x={100} y={-34} anchor="middle">four equal arms + central dome</T>
+        <path d="M70 0 h60 v70 h70 v60 h-70 v70 h-60 v-70 h-70 v-60 h70 z" className="fill-b" />
+        <circle cx={100} cy={100} r={28} className="fill-a" />
+        <T x={100} y={104} anchor="middle">dome</T>
+        <T x={100} y={230} anchor="middle">a type of central plan</T>
+        <T x={100} y={246} anchor="middle">(Byzantine)</T>
+      </g>
+    </Svg>
+  );
+}
+
 export const DIAGRAMS: Record<string, () => ReactNode> = {
   masonry: Masonry,
   relief: Relief,
@@ -355,6 +456,8 @@ export const DIAGRAMS: Record<string, () => ReactNode> = {
   dating: Dating,
   radiocarbon: Radiocarbon,
   provenance: Provenance,
+  perspective: Perspective,
+  church: Church,
 };
 
 export function Diagram({ id }: { id: string }) {
