@@ -15,13 +15,13 @@
 
 1. Morning: Mastery Check on Monday's terms. Then Cram the two Focus topics (church parts, perspective).
 2. Midday: Iconography Lab, two timed analyses on different cultures (for example a Buddha and a Byzantine mosaic).
-3. Afternoon: cram the remaining 2nd-half terms, then write **one timed practice essay** (30–40 min) with three artworks.
+3. Afternoon: cram the remaining 2nd-half terms, then **Essay Prep**: read the theme plans, do 3 recall drills, and write **one timed 5-paragraph essay** (about 35 min).
 4. Evening: Mock Final in practice mode, then the Mistake Notebook. Early night.
 
 **Wednesday morning (before 2 pm)**
 
 1. Mastery Check on everything still in progress (about 45 min), then one quick Cram round of each Focus topic.
-2. Re-read your two essay outlines and the five Key Artworks' essay sentences.
+2. Essay Prep: one recall drill on a theme you haven't drilled, then re-read the plans.
 3. Stop studying new material by noon. Eat, rest and arrive early.
 
 **Low on energy?** The minimum: the two Focus topics in Cram (church parts, perspective), symbols for 3 cultures, 5 Key Artworks, and sleep.
@@ -29,7 +29,7 @@
 ### Priorities (in order)
 
 1. **2nd-half vocabulary.** Cram Mode → "2nd half only". These are the only terms the multiple choice and short answer will test.
-2. **Pick 3 artworks for each theme** below. The long essay asks how art connects to one theme across the course and needs **at least three specific artworks**.
+2. **The long essay: 4 topic choices, 5 paragraphs, 3 artworks.** Use Essay Prep: learn the 6-artwork kit that covers every theme.
 3. **Practice the iconographic analysis method**: what you see → symbols and attributes → culture → message. You'll choose which works to write about.
 4. **Essay structure**: introduction, thesis statement, a few body paragraphs, conclusion.
 
