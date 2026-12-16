@@ -103,7 +103,9 @@ export default function Reels() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const el = box.current; if (!el) return;
-      if (e.key === 'ArrowDown' || e.key === 'j') { e.preventDefault(); el.scrollBy({ top: el.clientHeight, behavior: 'smooth' }); }
+      const tag = (e.target as HTMLElement)?.tagName;
+      if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+      if (e.key === ' ' || e.key === 'ArrowDown' || e.key === 'j') { e.preventDefault(); el.scrollBy({ top: el.clientHeight, behavior: 'smooth' }); }
       if (e.key === 'ArrowUp' || e.key === 'k') { e.preventDefault(); el.scrollBy({ top: -el.clientHeight, behavior: 'smooth' }); }
     };
     window.addEventListener('keydown', onKey);
@@ -113,10 +115,11 @@ export default function Reels() {
   return (
     <div className="reels-page">
       <div className="reels-bar">
-        <select aria-label="Category" value={cat} onChange={(e) => setCat(e.target.value as Cat | 'All')}>
+        <select aria-label="Category" value={cat} onChange={(e) => { setCat(e.target.value as Cat | 'All'); e.currentTarget.blur(); }}>
           {cats.map((c) => <option key={c} value={c}>{c === 'All' ? `All (${all.length})` : `${c} (${all.filter((r) => r.cat === c).length})`}</option>)}
         </select>
-        <label className="row"><input type="checkbox" checked={auto} onChange={(e) => setAuto(e.target.checked)} /> Auto-play (7 s)</label>
+        <label className="row"><input type="checkbox" checked={auto} onChange={(e) => { setAuto(e.target.checked); e.currentTarget.blur(); }} /> Auto-play (7 s)</label>
+        <span className="muted reels-keys">Space = next · ↑ = back</span>
       </div>
       <div className="reels" ref={box}>
         {reels.map((r, i) => <ReelCard key={`${cat}-${i}`} reel={r} i={i} total={reels.length} />)}

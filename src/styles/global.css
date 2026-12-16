@@ -289,3 +289,4 @@ fieldset { min-width: 0; }
 @media (max-width: 700px) { .reels { height: calc(100dvh - 11rem); } }
 .reel-diagram figcaption { display: none; }
 .reel-diagram svg { max-height: 30vh; }
+.reels-keys { font-size: 0.8rem; } @media (max-width: 700px) { .reels-keys { display: none; } }
