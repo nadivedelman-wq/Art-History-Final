@@ -267,3 +267,25 @@ details > summary { cursor: pointer; font-weight: 600; padding: 0.3rem 0; }
 .stack > *, .card { min-width: 0; }
 select { max-width: 100%; }
 fieldset { min-width: 0; }
+
+/* Reels */
+.reels-page { max-width: 480px; margin: 0 auto; }
+.reels-bar { display: flex; gap: 0.75rem; align-items: center; justify-content: space-between; margin-bottom: 0.5rem; flex-wrap: wrap; }
+.reels { height: calc(100dvh - 9rem); overflow-y: auto; scroll-snap-type: y mandatory; border-radius: 16px; overscroll-behavior: contain; }
+.reel { height: 100%; scroll-snap-align: start; scroll-snap-stop: always; color: #fff; display: flex; flex-direction: column; padding: 1rem 1.1rem; box-sizing: border-box; cursor: default; }
+.reel-top { display: flex; justify-content: space-between; font-size: 0.85rem; opacity: 0.9; }
+.reel-chip { background: rgba(255,255,255,0.2); padding: 0.1rem 0.6rem; border-radius: 999px; }
+.reel-main { flex: 1; display: flex; flex-direction: column; justify-content: safe center; gap: 0.6rem; overflow-y: auto; min-height: 0; }
+.reel-emoji { font-size: 2.4rem; line-height: 1; }
+.reel h2 { color: #fff; font-size: 1.6rem; margin: 0; line-height: 1.2; }
+.reel-line { font-size: 1.15rem; margin: 0; line-height: 1.4; }
+.reel-q { font-size: 1.2rem; margin: 0; line-height: 1.4; background: rgba(0,0,0,0.18); padding: 0.6rem 0.75rem; border-radius: 10px; }
+.reel-a { font-size: 1.15rem; margin: 0; background: rgba(255,255,255,0.95); color: #1b1b1b; padding: 0.6rem 0.75rem; border-radius: 10px; line-height: 1.4; }
+.reel-reveal { align-self: flex-start; background: #fff; color: #222; border: 0; border-radius: 999px; padding: 0.55rem 1.1rem; font-weight: 700; font-size: 1rem; }
+.reel-img { max-height: 24vh; max-width: 100%; object-fit: contain; border-radius: 10px; align-self: center; background: rgba(0,0,0,0.15); }
+.reel-diagram { background: #fffdf8; border-radius: 10px; color: #222; }
+.reel-diagram .diagram { margin: 0 !important; }
+.reel-hint { text-align: center; font-size: 0.8rem; opacity: 0.7; }
+@media (max-width: 700px) { .reels { height: calc(100dvh - 11rem); } }
+.reel-diagram figcaption { display: none; }
+.reel-diagram svg { max-height: 30vh; }

@@ -5,6 +5,7 @@ import Dashboard from './pages/Dashboard';
 import EssayWorkshop from './pages/EssayWorkshop';
 import EssayPrep from './pages/EssayPrep';
 import ReligionEssay from './pages/ReligionEssay';
+import Reels from './pages/Reels';
 import Flashcards from './pages/Flashcards';
 import MasteryCheck from './pages/MasteryCheck';
 import Cram from './pages/Cram';
@@ -38,6 +39,7 @@ export default function App() {
         <Route path="/essays" element={<EssayWorkshop />} />
         <Route path="/essay-prep" element={<EssayPrep />} />
         <Route path="/religion" element={<ReligionEssay />} />
+        <Route path="/reels" element={<Reels />} />
         <Route path="/mock-final" element={<MockFinal />} />
         <Route path="/mistakes" element={<Mistakes />} />
         <Route path="/settings" element={<SettingsPage />} />
