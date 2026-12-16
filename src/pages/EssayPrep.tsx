@@ -6,6 +6,7 @@ import { ESSAY_KIT, ESSAY_PLANS, KIT_CARDS, PLAN_BY_THEME, mentionedArtworks, ty
 import { Markdown } from '../components/Markdown';
 import { ArtImage } from '../components/ArtImage';
 import method from '../content/guides/essay-method.md?raw';
+import { RELIGION_ESSAY, RELIGION_WORKS } from '../content/religionGuide';
 
 /*
  * Essay Prep: built for the final's long essay as described by the exam guide and a
@@ -23,7 +24,7 @@ function load(): Saved {
 function save(s: Saved) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* storage full */ } }
 
 const title = (id: string) => ARTWORK_BY_ID[id]?.title ?? id;
-const TABS = [['sprint', '⏱ 90-minute sprint'], ['method', 'How to study it'], ['plans', 'Theme plans'], ['drill', 'Recall drill'], ['timed', 'Timed essay']] as const;
+const TABS = [['sprint', '⏱ 90-minute sprint'], ['religion', '✡ Religion guide'], ['method', 'How to study it'], ['plans', 'Theme plans'], ['drill', 'Recall drill'], ['timed', 'Timed essay']] as const;
 type Tab = (typeof TABS)[number][0];
 
 /** The plan assembled into a full 5-paragraph model essay. */
@@ -368,6 +369,73 @@ function Sprint({ saved, setSaved }: { saved: Saved; setSaved: (s: Saved) => voi
   );
 }
 
+
+/** Easy-to-remember guide for a religion essay: one artwork per faith. */
+function ReligionGuide() {
+  const [quiz, setQuiz] = useState(false);
+  const byId = Object.fromEntries(RELIGION_WORKS.map((w) => [w.artworkId, w]));
+  return (
+    <div className="stack">
+      <div className="card stack" style={{ background: 'var(--accent-soft)' }}>
+        <h2 style={{ margin: 0 }}>One faith, one artwork, one word</h2>
+        <p style={{ margin: 0 }}>Memorize the four words in order: <strong>STORIES · SHINE · BODY · SPACE</strong>. Each one tells you the artwork and how it reaches the sacred.</p>
+        <ul style={{ margin: 0 }}>
+          {RELIGION_WORKS.map((w) => <li key={w.artworkId}><strong>{w.keyword}</strong> = {w.faith}: {title(w.artworkId)}</li>)}
+        </ul>
+        <p className="muted" style={{ margin: 0 }}>For the essay you need 3. The easy set: <strong>Dura-Europos (Jewish), San Vitale (Christian), Córdoba (Islamic)</strong>. The Gandharan Buddha is your backup.</p>
+      </div>
+      {RELIGION_WORKS.map((w) => (
+        <div key={w.artworkId} className="card essay-body">
+          <div className="essay-body-img"><ArtImage id={w.artworkId} alt={title(w.artworkId)} thumb hideMeta /></div>
+          <div className="stack" style={{ gap: '0.35rem' }}>
+            <div><span className="chip good">{w.faith}</span> <strong style={{ fontSize: '1.05rem' }}>{w.keyword}: {title(w.artworkId)}</strong></div>
+            <p style={{ margin: 0 }}><strong>Memory hook:</strong> {w.hook}</p>
+            <p style={{ margin: 0 }}><strong>What it is:</strong> {w.what}</p>
+            <p style={{ margin: 0 }}><strong>What you see:</strong></p>
+            <ul style={{ margin: 0 }}>{w.details.map((d) => <li key={d}>{d}</li>)}</ul>
+            <p style={{ margin: 0 }}><strong>So what (religion):</strong> {w.soWhat}</p>
+          </div>
+        </div>
+      ))}
+      <div className="card stack">
+        <h2 style={{ margin: 0 }}>Ready-made religion essay (5 paragraphs)</h2>
+        <p style={{ margin: 0 }}><strong>¶1 Intro:</strong> {RELIGION_ESSAY.hook} <strong>Thesis:</strong> {RELIGION_ESSAY.thesis}</p>
+        {RELIGION_ESSAY.order.map((id, i) => {
+          const w = byId[id];
+          return <p key={id} style={{ margin: 0 }}><strong>¶{i + 2} {w.faith} ({title(id)}):</strong> {w.what} {w.details.slice(0, 2).join(' ')} {w.soWhat}</p>;
+        })}
+        <p style={{ margin: 0 }}><strong>¶5 Conclusion:</strong> {RELIGION_ESSAY.conclusion}</p>
+        <p className="muted" style={{ margin: 0 }}>{RELIGION_ESSAY.swap}</p>
+      </div>
+      <div className="card stack">
+        <h3 style={{ margin: 0 }}>Extra points: compare, don’t just list</h3>
+        <ul style={{ margin: 0 }}>{RELIGION_ESSAY.compare.map((c) => <li key={c}>{c}</li>)}</ul>
+      </div>
+      <div className="card stack">
+        <h3 style={{ margin: 0 }}>Quick self-test</h3>
+        {!quiz ? <div><button type="button" className="primary" onClick={() => setQuiz(true)}>Test me</button></div> : (
+          <div className="stack">
+            {RELIGION_WORKS.map((w) => (
+              <details key={w.artworkId}>
+                <summary><strong>{w.keyword}</strong>: which artwork, and two things you can see?</summary>
+                <p style={{ margin: '0.4rem 0 0' }}>{title(w.artworkId)} ({w.faith}). {w.details.slice(0, 2).join(' ')}</p>
+              </details>
+            ))}
+            <details>
+              <summary>Why did the Dura-Europos paintings survive?</summary>
+              <p style={{ margin: '0.4rem 0 0' }}>The town filled the synagogue with earth to strengthen its defenses before it fell in 256 CE, burying the paintings.</p>
+            </details>
+            <details>
+              <summary>What does Dura-Europos prove about Jewish art?</summary>
+              <p style={{ margin: '0.4rem 0 0' }}>That Jewish worship spaces could have figural, narrative paintings, not only symbols.</p>
+            </details>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export default function EssayPrep() {
   const [params, setParams] = useSearchParams();
   const tab = (params.get('tab') ?? 'sprint') as Tab;
@@ -383,6 +451,7 @@ export default function EssayPrep() {
       </div>
       <div style={{ marginTop: '1rem' }}>
         {tab === 'sprint' && <Sprint saved={saved} setSaved={setSaved} />}
+        {tab === 'religion' && <ReligionGuide />}
         {tab === 'method' && (
           <div className="stack">
             <section className="card prose"><Markdown source={method} /></section>
