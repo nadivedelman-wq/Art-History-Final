@@ -16,6 +16,7 @@ export const NAV: { to: string; label: string; icon: string }[] = [
   { to: '/library', label: 'Artwork Library', icon: '🏛' },
   { to: '/iconography', label: 'Iconography Lab', icon: '🔍' },
   { to: '/essay-prep', label: 'Essay Prep (final)', icon: '✍' },
+  { to: '/religion', label: 'Religion Essay Guide', icon: '✡' },
   { to: '/essays', label: 'Essay Workshop', icon: '📝' },
   { to: '/mock-final', label: 'Mock Final', icon: '⏱' },
   { to: '/mistakes', label: 'Mistake Notebook', icon: '✗' },

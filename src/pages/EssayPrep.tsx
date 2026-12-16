@@ -371,7 +371,7 @@ function Sprint({ saved, setSaved }: { saved: Saved; setSaved: (s: Saved) => voi
 
 
 /** Easy-to-remember guide for a religion essay: one artwork per faith. */
-function ReligionGuide() {
+export function ReligionGuide() {
   const [quiz, setQuiz] = useState(false);
   const byId = Object.fromEntries(RELIGION_WORKS.map((w) => [w.artworkId, w]));
   return (

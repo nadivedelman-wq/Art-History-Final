@@ -4,6 +4,7 @@ import Audit from './pages/Audit';
 import Dashboard from './pages/Dashboard';
 import EssayWorkshop from './pages/EssayWorkshop';
 import EssayPrep from './pages/EssayPrep';
+import ReligionEssay from './pages/ReligionEssay';
 import Flashcards from './pages/Flashcards';
 import MasteryCheck from './pages/MasteryCheck';
 import Cram from './pages/Cram';
@@ -36,6 +37,7 @@ export default function App() {
         <Route path="/iconography" element={<IconographyLab />} />
         <Route path="/essays" element={<EssayWorkshop />} />
         <Route path="/essay-prep" element={<EssayPrep />} />
+        <Route path="/religion" element={<ReligionEssay />} />
         <Route path="/mock-final" element={<MockFinal />} />
         <Route path="/mistakes" element={<Mistakes />} />
         <Route path="/settings" element={<SettingsPage />} />
