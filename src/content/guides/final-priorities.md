@@ -21,7 +21,7 @@
 **Wednesday morning (before 2 pm)**
 
 1. Mastery Check on everything still in progress (about 45 min), then one quick Cram round of each Focus topic.
-2. Essay Prep: one recall drill on a theme you haven't drilled, then re-read the plans.
+2. **Essay Prep → ⏱ 90-minute sprint**: kit cards, two model plans, recall drill, one timed essay, cheat sheet.
 3. Stop studying new material by noon. Eat, rest and arrive early.
 
 **Low on energy?** The minimum: the two Focus topics in Cram (church parts, perspective), symbols for 3 cultures, 5 Key Artworks, and sleep.

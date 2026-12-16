@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { ARTWORK_BY_ID } from '../content/artworks';
 import { KEY_ARTWORKS, THEMES, type Theme } from '../content/keyArtworks';
-import { ESSAY_KIT, ESSAY_PLANS, PLAN_BY_THEME, mentionedArtworks, type EssayPlan } from '../content/essayPlans';
+import { ESSAY_KIT, ESSAY_PLANS, KIT_CARDS, PLAN_BY_THEME, mentionedArtworks, type EssayPlan } from '../content/essayPlans';
 import { Markdown } from '../components/Markdown';
 import { ArtImage } from '../components/ArtImage';
 import method from '../content/guides/essay-method.md?raw';
@@ -23,7 +23,7 @@ function load(): Saved {
 function save(s: Saved) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* storage full */ } }
 
 const title = (id: string) => ARTWORK_BY_ID[id]?.title ?? id;
-const TABS = [['method', 'How to study it'], ['plans', 'Theme plans'], ['drill', 'Recall drill'], ['timed', 'Timed essay']] as const;
+const TABS = [['sprint', '⏱ 90-minute sprint'], ['method', 'How to study it'], ['plans', 'Theme plans'], ['drill', 'Recall drill'], ['timed', 'Timed essay']] as const;
 type Tab = (typeof TABS)[number][0];
 
 /** The plan assembled into a full 5-paragraph model essay. */
@@ -90,8 +90,8 @@ function Coverage() {
   );
 }
 
-function DrillView({ saved, setSaved }: { saved: Saved; setSaved: (s: Saved) => void }) {
-  const [theme, setTheme] = useState<Theme>('Power & leadership');
+function DrillView({ saved, setSaved, initial = 'Power & leadership' }: { saved: Saved; setSaved: (s: Saved) => void; initial?: Theme }) {
+  const [theme, setTheme] = useState<Theme>(initial);
   const [shown, setShown] = useState(false);
   const p = PLAN_BY_THEME[theme];
   const d: Drill = saved.drills[theme] ?? { thesis: '', rows: [0, 1, 2].map(() => ({ artworkId: '', details: '', soWhat: '' })) };
@@ -145,8 +145,8 @@ function DrillView({ saved, setSaved }: { saved: Saved; setSaved: (s: Saved) => 
   );
 }
 
-function TimedView({ saved, setSaved }: { saved: Saved; setSaved: (s: Saved) => void }) {
-  const [theme, setTheme] = useState<Theme>('Religion');
+function TimedView({ saved, setSaved, initial = 'Religion' }: { saved: Saved; setSaved: (s: Saved) => void; initial?: Theme }) {
+  const [theme, setTheme] = useState<Theme>(initial);
   const [minutes, setMinutes] = useState(35);
   const [endAt, setEndAt] = useState<number | null>(null);
   const [now, setNow] = useState(Date.now());
@@ -207,9 +207,170 @@ function TimedView({ saved, setSaved }: { saved: Saved; setSaved: (s: Saved) => 
   );
 }
 
+
+/** Flip through the six kit artworks: say what it is and two details, then check. */
+function KitCards() {
+  const [queue, setQueue] = useState<string[]>(ESSAY_KIT);
+  const [shown, setShown] = useState(false);
+  const [round, setRound] = useState(1);
+  const id = queue[0];
+  if (!id) {
+    return (
+      <div className="card stack">
+        <p style={{ margin: 0 }}><strong>All 6 done.</strong> You know your evidence for any topic.</p>
+        <div><button type="button" onClick={() => { setQueue(ESSAY_KIT); setRound(round + 1); setShown(false); }}>Go through them again</button></div>
+      </div>
+    );
+  }
+  const c = KIT_CARDS[id];
+  const k = KEY_ARTWORKS.find((x) => x.artworkId === id);
+  const next = (again: boolean) => { const rest = queue.slice(1); setQueue(again ? [...rest, id] : rest); setShown(false); };
+  return (
+    <div className="card stack">
+      <span className="muted">{queue.length} left{round > 1 ? ` · round ${round}` : ''}</span>
+      <div className="essay-body">
+        <div className="essay-body-img"><ArtImage id={id} alt={title(id)} thumb hideMeta /></div>
+        <div className="stack">
+          <h3 style={{ margin: 0 }}>{title(id)}</h3>
+          {!shown ? (
+            <>
+              <p style={{ margin: 0 }}>Say out loud: <strong>what is it</strong> (where, when, material) and <strong>two things you can see</strong>.</p>
+              <div><button type="button" className="primary" onClick={() => setShown(true)}>Check</button></div>
+            </>
+          ) : (
+            <>
+              <p style={{ margin: 0 }}>{c.what}</p>
+              <ul style={{ margin: 0 }}>{c.details.map((d) => <li key={d}>{d}</li>)}</ul>
+              <p className="muted" style={{ margin: 0 }}>Fits: {THEMES.filter((t) => k?.themes[t]).join(', ')}</p>
+              <div className="row">
+                <button type="button" className="danger" onClick={() => next(true)}>Not yet (see it again)</button>
+                <button type="button" className="primary" onClick={() => next(false)}>Got it</button>
+              </div>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** One page to re-read right before the exam. */
+function CheatSheet() {
+  return (
+    <div className="card stack cheat-sheet">
+      <h2 style={{ margin: 0 }}>Essay cheat sheet</h2>
+      <p style={{ margin: 0 }}><strong>Format:</strong> pick 1 of 4 topics · 5 paragraphs · 3 artworks.</p>
+      <ol style={{ margin: 0 }}>
+        <li><strong>Intro:</strong> one opening line, then the thesis: “Across [cultures], [theme] shaped art: [work 1], [work 2] and [work 3] each use [materials/images/spaces] to [purpose].”</li>
+        <li><strong>Body 1–3</strong> (one artwork each): topic sentence → two details you can see → <em>so what</em> for the theme.</li>
+        <li><strong>Conclusion:</strong> back to the thesis; what the three works show together.</li>
+      </ol>
+      <div className="table-wrap">
+        <table>
+          <thead><tr><th>Artwork</th><th>What it is</th><th>Two details</th><th>Themes</th></tr></thead>
+          <tbody>
+            {ESSAY_KIT.map((id) => {
+              const k = KEY_ARTWORKS.find((x) => x.artworkId === id);
+              return (
+                <tr key={id}>
+                  <td><strong>{title(id)}</strong></td>
+                  <td>{KIT_CARDS[id].what}</td>
+                  <td><ul style={{ margin: 0, paddingLeft: '1.1rem' }}>{KIT_CARDS[id].details.map((d) => <li key={d}>{d}</li>)}</ul></td>
+                  <td>{THEMES.filter((t) => k?.themes[t]).join(', ')}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p style={{ margin: 0 }}><strong>Which 3 for which theme:</strong></p>
+      <ul style={{ margin: 0 }}>
+        {ESSAY_PLANS.map((p) => <li key={p.theme}><strong>{p.theme}:</strong> {p.body.map((b) => title(b.artworkId).split(/[,(]/)[0].trim()).join(' · ')}</li>)}
+      </ul>
+      <p className="muted" style={{ margin: 0 }}>Topic worded differently? Use the closest theme and reword the thesis.</p>
+    </div>
+  );
+}
+
+const SPRINT_KEY = 'arth110-study-center:essay-sprint';
+interface SprintState { step: number; stepStartedAt: number }
+
+function Sprint({ saved, setSaved }: { saved: Saved; setSaved: (s: Saved) => void }) {
+  const [st, setSt] = useState<SprintState | null>(() => { try { return JSON.parse(localStorage.getItem(SPRINT_KEY) ?? 'null'); } catch { return null; } });
+  const [now, setNow] = useState(Date.now());
+  const [planTheme, setPlanTheme] = useState<Theme>('Power & leadership');
+  useEffect(() => { if (!st) return; const iv = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(iv); }, [st]);
+  const put = (v: SprintState | null) => { try { if (v) localStorage.setItem(SPRINT_KEY, JSON.stringify(v)); else localStorage.removeItem(SPRINT_KEY); } catch { /* ignore */ } setSt(v); };
+  const steps: { title: string; minutes: number; how: string; body: ReactNode }[] = [
+    { title: 'Learn your evidence: the 6-artwork kit', minutes: 15,
+      how: 'For each artwork, say what it is and two details out loud BEFORE you check. Tap “Not yet” to see it again. Go around twice if you have time.',
+      body: <KitCards /> },
+    { title: 'Read two model plans', minutes: 10,
+      how: 'Read Power & leadership and Religion slowly. Notice the pattern in each body paragraph: topic sentence → two details → so what.',
+      body: (
+        <div className="stack">
+          <div className="chips" role="group" aria-label="Themes">
+            {(['Power & leadership', 'Religion'] as Theme[]).map((t) => <button key={t} type="button" className={`chip ${planTheme === t ? 'good' : ''}`} aria-pressed={planTheme === t} onClick={() => setPlanTheme(t)}>{t}</button>)}
+          </div>
+          <PlanView key={planTheme} p={PLAN_BY_THEME[planTheme]} />
+        </div>
+      ) },
+    { title: 'Recall drill: write the plans from memory', minutes: 20,
+      how: 'About 10 minutes each: Power & leadership, then switch the theme to Funerary art (a new one). Write the thesis and the three body points without looking, then compare with the model.',
+      body: <DrillView saved={saved} setSaved={setSaved} initial="Power & leadership" /> },
+    { title: 'Write one full timed essay', minutes: 35,
+      how: 'Pick a theme you haven’t drilled (Trade routes is set). Start the 35-minute timer. Spend the first 5 minutes planning, then write all 5 paragraphs. Check it with the checklist at the end.',
+      body: <TimedView saved={saved} setSaved={setSaved} initial="Trade routes" /> },
+    { title: 'Final review: the cheat sheet', minutes: 10,
+      how: 'Read the cheat sheet once, then cover it and say which three artworks you’d use for each theme. You’re ready.',
+      body: <CheatSheet /> },
+  ];
+  const total = steps.reduce((a, x) => a + x.minutes, 0);
+  if (!st) {
+    return (
+      <div className="stack">
+        <div className="card stack">
+          <h2 style={{ margin: 0 }}>The 90-minute essay sprint</h2>
+          <p style={{ margin: 0 }}>One guided path, nothing to decide. Each step has its own timer; when it runs out, move on.</p>
+          <ol style={{ margin: 0 }}>
+            {steps.map((x) => <li key={x.title}><strong>{x.minutes} min</strong>: {x.title}</li>)}
+          </ol>
+          <p className="muted" style={{ margin: 0 }}>Total {total} minutes. Your place is saved if you close the page.</p>
+          <div><button type="button" className="primary" onClick={() => put({ step: 0, stepStartedAt: Date.now() })}>Start the sprint</button></div>
+        </div>
+      </div>
+    );
+  }
+  const step = steps[Math.min(st.step, steps.length - 1)];
+  const left = Math.max(0, st.stepStartedAt + step.minutes * 60000 - now);
+  const mm = Math.floor(left / 60000); const ss = Math.floor((left % 60000) / 1000);
+  const go = (i: number) => put({ step: i, stepStartedAt: Date.now() });
+  return (
+    <div className="stack">
+      <div className="card stack sprint-head">
+        <div className="spread">
+          <strong>Step {st.step + 1} of {steps.length}: {step.title}</strong>
+          <span className="countdown-time" style={{ fontSize: '1.4rem' }}>{mm}:{String(ss).padStart(2, '0')}</span>
+        </div>
+        <div className="sprint-bar" aria-hidden="true">{steps.map((x, i) => <span key={x.title} className={i < st.step ? 'done' : i === st.step ? 'now' : ''} style={{ flex: x.minutes }} />)}</div>
+        <p style={{ margin: 0 }}>{step.how}</p>
+        {left === 0 && <div className="feedback good" role="status">Time for this step is up. Wrap up and go to the next one.</div>}
+        <div className="row">
+          {st.step > 0 && <button type="button" onClick={() => go(st.step - 1)}>← Back</button>}
+          {st.step < steps.length - 1
+            ? <button type="button" className="primary" onClick={() => go(st.step + 1)}>Next step →</button>
+            : <span className="muted">Last step. Good luck at 2 pm!</span>}
+          <button type="button" className="link" onClick={() => put(null)}>Restart sprint</button>
+        </div>
+      </div>
+      <div key={st.step}>{step.body}</div>
+    </div>
+  );
+}
+
 export default function EssayPrep() {
   const [params, setParams] = useSearchParams();
-  const tab = (params.get('tab') ?? 'method') as Tab;
+  const tab = (params.get('tab') ?? 'sprint') as Tab;
   const [saved, setSavedState] = useState<Saved>(() => load());
   const setSaved = (s: Saved) => { save(s); setSavedState(s); };
   const [theme, setTheme] = useState<Theme>('Power & leadership');
@@ -221,10 +382,12 @@ export default function EssayPrep() {
         {TABS.map(([id, label]) => <button key={id} role="tab" type="button" aria-selected={tab === id} onClick={() => setParams({ tab: id })}>{label}</button>)}
       </div>
       <div style={{ marginTop: '1rem' }}>
+        {tab === 'sprint' && <Sprint saved={saved} setSaved={setSaved} />}
         {tab === 'method' && (
           <div className="stack">
             <section className="card prose"><Markdown source={method} /></section>
             <Coverage />
+            <CheatSheet />
             <div className="row">
               <button type="button" className="primary" onClick={() => setParams({ tab: 'plans' })}>Step 1: read the theme plans →</button>
             </div>

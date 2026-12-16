@@ -204,3 +204,19 @@ export function mentionedArtworks(text: string): string[] {
   const t = plainText(text);
   return Object.entries(ARTWORK_MENTIONS).filter(([, re]) => re.test(t)).map(([id]) => id);
 }
+
+/** Flashcards for the six kit artworks: what it is + two details you can see. */
+export const KIT_CARDS: Record<string, { what: string; details: [string, string] }> = {
+  'san-vitale': { what: 'Byzantine church in Ravenna, Italy, 547, under Emperor Justinian; glass and gold mosaics.',
+    details: ['Justinian (halo, purple robe) holds the bread dish and Theodora the wine cup: gifts for the Eucharist.', 'Clergy and soldiers with a Chi-Rho shield surround Justinian; gold tesserae shimmer in the light.'] },
+  'terracotta-army': { what: 'Tomb of Qin Shi Huangdi, first emperor of unified China, c. 221–210 BCE; fired, painted clay.',
+    details: ['Thousands of life-size soldiers, horses and chariots, once painted, with real bronze weapons.', 'Mold-made body parts assembled, then faces finished by hand, so they vary.'] },
+  'sutton-hoo-clasps': { what: 'Anglo-Saxon ship burial, East Anglia, England, early 7th century (often linked to King Rædwald); gold and garnet.',
+    details: ['Gold shoulder clasps with garnet cloisonné, millefiori glass and interlocking boars.', 'Garnets probably imported from far away (likely South Asia); buried with treasure and weapons.'] },
+  'gandharan-buddha': { what: 'Gandhara (today’s Pakistan/Afghanistan), Kushan empire, c. 2nd–3rd century CE; gray schist.',
+    details: ['Greco-Roman style: wavy hair, toga-like drapery, idealized face.', 'Buddhist marks: ushnisha (head bump), urna (forehead dot), long earlobes.'] },
+  'lady-dai-banner': { what: 'Han dynasty China, tomb of Lady Dai at Mawangdui, c. 168 BCE; painted silk.',
+    details: ['T-shaped silk banner laid over her innermost coffin.', 'Three zones: heaven at the top (sun with crow, moon with toad, dragons), Lady Dai on earth, the underworld below.'] },
+  'cordoba-mosque': { what: 'Umayyad mosque in Córdoba, Spain, begun 785–786; stone, brick, reused columns.',
+    details: ['A forest of columns with double-tiered horseshoe arches in red brick and white stone.', 'Reused Roman and Visigothic columns; the mihrab faces Mecca and has gold mosaics made with Byzantine help.'] },
+};
